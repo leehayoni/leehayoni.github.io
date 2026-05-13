@@ -1,0 +1,21 @@
+{
+  "name": "portfolio",
+  "version": "1.0.0",
+  "description": "",
+  "main": "projects.js",
+  "scripts": {
+    "figma:capture": "node scripts/capture-page-shots.mjs",
+    "figma:push": "node scripts/push-portfolio-to-figma.mjs",
+    "figma:socket": "bun scripts/socket.ts"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "cursor-talk-to-figma-mcp": "^0.3.5",
+    "playwright": "^1.60.0",
+    "uuid": "^14.0.0",
+    "ws": "^8.20.0"
+  }
+}

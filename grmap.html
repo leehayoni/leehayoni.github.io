@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GRmap — Digital Logistics — Hayeon Lee</title>
+  <meta name="description" content="물류 시스템 디지털화를 위한 GRmap 진행 케이스. 상하차 공간 무드보드와 막힘 구간·날씨 알림 기능을 정리합니다." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="case-page">
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">HY<span>.</span></a>
+      <div class="nav__menu">
+        <a href="works.html" class="nav__link">Works</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <a href="contact.html" class="nav__cta">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+      </a>
+      <button class="nav__hamburger" id="hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav__mobile-menu" id="mobileMenu">
+    <a href="index.html" class="nav__mobile-link">Home</a>
+    <a href="works.html" class="nav__mobile-link">Works</a>
+    <a href="about.html" class="nav__mobile-link">About</a>
+    <a href="contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__num">Works / Case Study</div>
+      <div class="page-hero__flex">
+        <h1 class="page-hero__title">
+          GR<br><span class="accent">MAP</span>
+        </h1>
+        <p class="page-hero__desc">
+          물류 시스템을 디지털화할 수 있는 방향을 탐색하는 GRmap 프로젝트입니다. 상하차 공간의 동선·대기·정보 접점을 지도 경험으로 연결하고, 운영 중심 기능을 확장하고 있습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section case-section">
+    <div class="container">
+      <div class="case-meta reveal">
+        <div class="case-meta__item">
+          <div class="case-meta__label">Year</div>
+          <div class="case-meta__value">2026</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__label">Role</div>
+          <div class="case-meta__value">UX/UI Design</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__label">Scope</div>
+          <div class="case-meta__value">Digital Logistics</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__label">Status</div>
+          <div class="case-meta__value">In Progress</div>
+        </div>
+      </div>
+
+      <div class="case-copy reveal reveal--d1">
+        <p>GRmap은 야드·도크·간선 구간을 하나의 디지털 지도 레이어로 묶어, 상하차 공간에서 발생하는 대기·이동·예약 정보를 현장과 관제 화면에서 동시에 읽을 수 있게 하는 방향으로 정리하고 있습니다.</p>
+        <p>상하차 공간 무드보드는 실제 건축 산출물이 아니라, 디지털 물류 경험을 설명하기 위한 공간·동선·표지 시스템 시안입니다.</p>
+        <p>막히는 구간, 날씨 알림, 구간별 상태 표시 등 운영자가 즉시 판단해야 하는 정보를 지도 위 레이어로 추가하는 작업을 진행 중입니다.</p>
+        <p>아래 화면은 포트폴리오용 시안이며, 실제 물류 데이터·거점 정보·고객 자료는 포함하지 않습니다.</p>
+      </div>
+
+      <div class="case-notice reveal reveal--d2">
+        <strong>Portfolio Notice</strong>
+        <p>본 페이지의 경로·구간명·알림 문구는 가상 데이터입니다. 공개 가능한 범위를 넘는 파일·링크는 연결하지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section case-showcase-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label">Space Study</div>
+          <h2 class="section-title">상하차 <span class="accent">무드보드</span></h2>
+        </div>
+        <p class="case-dashboard__caption">도크·대기·이동 동선을 디지털 물류 지도와 연결하는 상하차 공간 시안입니다.</p>
+      </div>
+
+      <figure class="case-showcase grmap-showcase reveal">
+        <div class="grmap-moodboard" aria-hidden="true">
+          <div class="grmap-moodboard__yard">
+            <span class="grmap-moodboard__lane"></span>
+            <span class="grmap-moodboard__lane"></span>
+            <span class="grmap-moodboard__lane"></span>
+          </div>
+          <div class="grmap-moodboard__docks">
+            <span class="grmap-moodboard__dock is-active">Dock A</span>
+            <span class="grmap-moodboard__dock">Dock B</span>
+            <span class="grmap-moodboard__dock">Dock C</span>
+            <span class="grmap-moodboard__dock">Queue</span>
+          </div>
+          <div class="grmap-moodboard__route">
+            <span class="grmap-moodboard__route-line"></span>
+            <span class="grmap-moodboard__vehicle"></span>
+          </div>
+          <div class="grmap-moodboard__alerts">
+            <span class="grmap-moodboard__alert is-block">Congestion</span>
+            <span class="grmap-moodboard__alert is-weather">Weather</span>
+          </div>
+        </div>
+        <figcaption class="case-showcase__caption">GRmap · Loading / Unloading Space Moodboard</figcaption>
+      </figure>
+
+      <div class="case-project-grid reveal reveal--d1">
+        <article class="case-project-card">
+          <p class="case-project-card__label">Focus 01</p>
+          <h3 class="case-project-card__title">상하차 공간</h3>
+          <p class="case-project-card__desc">도크 배정, 대기열, 진입·퇴출 동선을 지도와 연결하는 상하차 공간 경험을 설계 중입니다.</p>
+          <span class="case-project-card__status">In Progress</span>
+        </article>
+        <article class="case-project-card">
+          <p class="case-project-card__label">Focus 02</p>
+          <h3 class="case-project-card__title">막히는 구간</h3>
+          <p class="case-project-card__desc">혼잡·정체 구간을 레이어로 표시하고, 우회·재배정 판단을 돕는 상태 표현을 추가 중입니다.</p>
+          <span class="case-project-card__status">Designing</span>
+        </article>
+        <article class="case-project-card">
+          <p class="case-project-card__label">Focus 03</p>
+          <h3 class="case-project-card__title">날씨 알림</h3>
+          <p class="case-project-card__desc">강수·풍속 등 운행에 영향을 주는 날씨 정보를 구간 알림과 연결하는 흐름을 정리하고 있습니다.</p>
+          <span class="case-project-card__status">Adding</span>
+        </article>
+        <article class="case-project-card">
+          <p class="case-project-card__label">Platform</p>
+          <h3 class="case-project-card__title">Digital Logistics Map</h3>
+          <p class="case-project-card__desc">야드·간선·거점 상태를 한 지도에서 읽을 수 있도록 정보 계층과 모션 가이드를 확장 중입니다.</p>
+          <span class="case-project-card__status">In Progress</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="cta-band__glow"></div>
+      <h2>다른 프로젝트도<br><span class="accent">살펴보세요</span></h2>
+      <p>Works 페이지에서 더 많은 케이스를 확인할 수 있습니다.</p>
+      <a href="works.html" class="btn btn--accent">
+        Back to Works
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo">HY<span>.</span></div>
+          <div class="footer__tagline">Visual Designer based in Seoul</div>
+        </div>
+        <nav class="footer__links">
+          <a href="works.html">Works</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/arkly__/" title="Instagram" target="_blank" rel="noopener noreferrer">Ig</a>
+          <a href="https://www.linkedin.com/in/hayeon-lee-62375125b" title="LinkedIn" target="_blank" rel="noopener noreferrer">Li</a>
+          <a href="https://dribbble.com/jisoolee" title="Dribbble" target="_blank" rel="noopener noreferrer">Dr</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Hayeon Lee. All rights reserved.</span>
+        <a href="mailto:arkly.onoff@gmail.com" class="footer__email">arkly.onoff@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

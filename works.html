@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Works — Hayeon Lee</title>
+  <meta name="description" content="Hayeon Lee의 프로젝트 포트폴리오. UI/UX, 브랜딩, 웹 디자인, 모션 작업을 확인하세요." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================================================
+       NAVIGATION
+  ================================================ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">HY<span>.</span></a>
+      <div class="nav__menu">
+        <a href="works.html" class="nav__link">Works</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <a href="contact.html" class="nav__cta">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+      </a>
+      <button class="nav__hamburger" id="hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav__mobile-menu" id="mobileMenu">
+    <a href="index.html" class="nav__mobile-link">Home</a>
+    <a href="works.html" class="nav__mobile-link">Works</a>
+    <a href="about.html" class="nav__mobile-link">About</a>
+    <a href="contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <!-- ================================================
+       PAGE HERO
+  ================================================ -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__num">01 / Works</div>
+      <div class="page-hero__flex">
+        <h1 class="page-hero__title">
+          SELECTED<br><span class="accent">WORKS</span>
+        </h1>
+        <p class="page-hero__desc">
+          UI/UX부터 브랜드 아이덴티티, 웹 디자인, 모션까지 다양한 분야의 프로젝트를 확인하세요. 모든 작업은 사용자와 브랜드의 본질을 이해하는 데서 시작됩니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       WORKS FILTER + GRID
+  ================================================ -->
+  <section class="section">
+    <div class="container">
+
+      <!-- Filter -->
+      <div class="works-filter reveal">
+        <button class="filter-btn active" data-filter="all">All Works</button>
+        <button class="filter-btn" data-filter="uxui">UX/UI</button>
+        <button class="filter-btn" data-filter="brand">Branding</button>
+        <button class="filter-btn" data-filter="web">Web</button>
+        <button class="filter-btn" data-filter="motion">Motion</button>
+      </div>
+
+      <!-- Grid -->
+      <div class="works-grid reveal">
+
+        <!-- 1 -->
+        <a data-project="ai-agent-marketing-platform" class="work-item work-card work-card--col4 card-blue-light card-ai-agent" data-cat="uxui">
+          <div class="work-card__bg"></div>
+          <div class="card-visual">
+            <div class="card-agent-preview" aria-hidden="true">
+              <div class="card-agent-preview__chat">
+                <div class="card-agent-preview__bubble is-user">Q2 TV launch outline for premium buyers</div>
+                <div class="card-agent-preview__bubble is-agent">Retail segment draft is ready for review.</div>
+                <div class="card-agent-preview__bubble is-user">Adjust CRM tone and route to approval queue.</div>
+                <div class="card-agent-preview__bubble is-agent">Tone guide applied. Campaign moved to approval queue.</div>
+                <div class="card-agent-preview__bubble is-user">Summarize channel KPI changes for retail.</div>
+                <div class="card-agent-preview__bubble is-agent">Retail KPI summary drafted with segment split.</div>
+              </div>
+              <div class="card-agent-preview__compose">
+                <div class="card-agent-preview__field">
+                  <span class="card-agent-preview__placeholder">Ask the marketing agent…</span>
+                  <span class="card-agent-preview__caret" aria-hidden="true"></span>
+                </div>
+                <button type="button" class="card-agent-preview__send" tabindex="-1" aria-hidden="true">Send</button>
+              </div>
+            </div>
+          </div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">UX/UI Design · 2026</div>
+              <div class="work-card__title">AI Agent Marketing Platform</div>
+              <div class="work-card__arrow">AI Agent 진행 중 →</div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 2 -->
+        <a data-project="bloom-finance-app" class="work-item work-card work-card--col8 card-dark card-dwh" data-cat="uxui">
+          <div class="work-card__bg"></div>
+          <div class="card-visual">
+            <div class="card-dwh-preview-stage" aria-hidden="true">
+              <div class="card-dwh-preview">
+              <div class="card-dwh-preview__frame">
+                <aside class="card-dwh-preview__rail" aria-hidden="true">
+                  <span class="card-dwh-preview__icon is-active"></span>
+                  <span class="card-dwh-preview__icon"></span>
+                  <span class="card-dwh-preview__icon"></span>
+                  <span class="card-dwh-preview__icon"></span>
+                  <span class="card-dwh-preview__icon"></span>
+                  <span class="card-dwh-preview__icon"></span>
+                </aside>
+                <div class="card-dwh-preview__main">
+                  <div class="card-dwh-preview__row card-dwh-preview__row--top">
+                    <article class="card-dwh-preview__card card-dwh-preview__card--gauge">
+                      <p class="card-dwh-preview__label">Batch Success</p>
+                      <div class="card-dwh-preview__gauge" aria-hidden="true"><span>92%</span></div>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--chart">
+                      <p class="card-dwh-preview__label">Query Latency</p>
+                      <div class="card-dwh-preview__lines" aria-hidden="true"></div>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--feed">
+                      <p class="card-dwh-preview__label">Alerts</p>
+                      <ul class="card-dwh-preview__feed">
+                        <li><span>Batch</span> mart_sales delayed</li>
+                        <li><span>Auth</span> approval pending</li>
+                        <li><span>SLA</span> finance mart at risk</li>
+                      </ul>
+                    </article>
+                  </div>
+                  <div class="card-dwh-preview__row card-dwh-preview__row--metrics">
+                    <article class="card-dwh-preview__card card-dwh-preview__card--metric">
+                      <p class="card-dwh-preview__label">Active Pipelines</p>
+                      <strong>128</strong>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--metric">
+                      <p class="card-dwh-preview__label">SLA Compliance</p>
+                      <strong>99.1%</strong>
+                    </article>
+                  </div>
+                  <article class="card-dwh-preview__card card-dwh-preview__card--wide">
+                    <p class="card-dwh-preview__label">Pipeline Health Map</p>
+                    <div class="card-dwh-preview__map" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                  </article>
+                  <div class="card-dwh-preview__row card-dwh-preview__row--bottom">
+                    <article class="card-dwh-preview__card card-dwh-preview__card--list">
+                      <p class="card-dwh-preview__label">Top Tables</p>
+                      <ul>
+                        <li>dim_customer</li>
+                        <li>fact_orders</li>
+                        <li>dim_product</li>
+                        <li>dim_channel</li>
+                      </ul>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--bars">
+                      <p class="card-dwh-preview__label">Usage by Domain</p>
+                      <div class="card-dwh-preview__bars" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                      </div>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--queue">
+                      <p class="card-dwh-preview__label">Approvals</p>
+                      <ul>
+                        <li>Role request</li>
+                        <li>Table access</li>
+                        <li>Scope review</li>
+                        <li>Partition change</li>
+                      </ul>
+                    </article>
+                  </div>
+                  <div class="card-dwh-preview__row card-dwh-preview__row--footer">
+                    <article class="card-dwh-preview__card card-dwh-preview__card--timeline">
+                      <p class="card-dwh-preview__label">Recent Jobs</p>
+                      <ul class="card-dwh-preview__timeline">
+                        <li><span>02:14</span> mart_sales refresh complete</li>
+                        <li><span>02:02</span> dim_customer sync queued</li>
+                        <li><span>01:48</span> fact_orders load retrying</li>
+                        <li><span>01:31</span> finance mart validation</li>
+                      </ul>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--tags">
+                      <p class="card-dwh-preview__label">Domain Coverage</p>
+                      <div class="card-dwh-preview__tags" aria-hidden="true">
+                        <span>Sales</span>
+                        <span>Finance</span>
+                        <span>Ops</span>
+                        <span>HR</span>
+                        <span>Product</span>
+                      </div>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--spark">
+                      <p class="card-dwh-preview__label">Failure Trend</p>
+                      <div class="card-dwh-preview__spark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    </article>
+                  </div>
+                  <div class="card-dwh-preview__footer" aria-hidden="true">
+                    <span>mart_sales · OK</span>
+                    <span>dim_customer · Retry</span>
+                    <span>fact_orders · OK</span>
+                    <span>finance_mart · Warn</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">UX/UI Design · 2025</div>
+              <div class="work-card__title">Enterprise Data Warehouse</div>
+              <div class="work-card__arrow">물류 디지털화 진행 중 →</div>
+            </div>
+          </div>
+        </a>
+
+        <div class="works-grid__row works-grid__row--triple">
+        <!-- 3 -->
+        <a data-project="hana-studio" class="work-item work-card work-card--col4 card-purple card-hana" data-cat="brand">
+          <div class="work-card__bg"></div>
+          <div class="card-visual">
+            <img src="assets/hana-studio-thumb.jpg" alt="" class="card-visual__thumb" width="800" height="600" />
+          </div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">Brand / Space · 2026</div>
+              <div class="work-card__title">Arkly Studio</div>
+              <div class="work-card__arrow">Local Seoul 진행 중 →</div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 4 -->
+        <a data-project="grmap" class="work-item work-card work-card--col4 card-warm-light card-grmap" data-cat="web">
+          <div class="work-card__bg"></div>
+          <div class="card-visual">
+            <div class="card-grmap-preview" aria-hidden="true">
+              <div class="card-grmap-preview__map">
+                <span class="card-grmap-preview__grid"></span>
+                <span class="card-grmap-preview__route"></span>
+                <span class="card-grmap-preview__pulse"></span>
+                <span class="card-grmap-preview__hub"></span>
+                <span class="card-grmap-preview__block"></span>
+                <span class="card-grmap-preview__weather"></span>
+              </div>
+              <div class="card-grmap-preview__dock">
+                <span>Dock A</span>
+                <span>Dock B</span>
+                <span>Queue</span>
+              </div>
+            </div>
+          </div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">UX/UI Design · 2026</div>
+              <div class="work-card__title">GRmap</div>
+              <div class="work-card__arrow">물류 디지털화 진행 중 →</div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 5 -->
+        <a data-project="pulse-motion" class="work-item work-card work-card--col4 card-black card-ctas" data-cat="motion">
+          <div class="work-card__bg"></div>
+          <div class="card-visual">
+            <div class="card-ctas-preview" aria-hidden="true">
+              <span class="card-ctas-preview__grid"></span>
+              <span class="card-ctas-preview__scan"></span>
+              <div class="card-ctas-preview__shield">
+                <span class="card-ctas-preview__shield-core"></span>
+                <span class="card-ctas-preview__ring"></span>
+                <span class="card-ctas-preview__ring"></span>
+              </div>
+              <span class="card-ctas-preview__node card-ctas-preview__node--1"></span>
+              <span class="card-ctas-preview__node card-ctas-preview__node--2"></span>
+              <span class="card-ctas-preview__node card-ctas-preview__node--3"></span>
+              <span class="card-ctas-preview__lock"></span>
+            </div>
+          </div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">Motion Design · 2023</div>
+              <div class="work-card__title">C-TAS</div>
+              <div class="work-card__arrow">View Project →</div>
+            </div>
+          </div>
+        </a>
+        </div>
+
+        <!-- 6 -->
+        <a data-project="terra-brand-system" class="work-item work-card work-card--col8 card-warm" data-cat="brand">
+          <div class="work-card__bg"></div>
+          <div class="card-visual"></div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">Brand Identity · 2023</div>
+              <div class="work-card__title">Terra Brand System</div>
+              <div class="work-card__arrow">View Project →</div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 7 -->
+        <a data-project="onyx-architecture" class="work-item work-card work-card--col6 card-black" data-cat="web">
+          <div class="work-card__bg"></div>
+          <div class="card-visual"><div class="card-black-inner"></div></div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">Web Design · 2023</div>
+              <div class="work-card__title">Onyx Architecture</div>
+              <div class="work-card__arrow">View Project →</div>
+            </div>
+          </div>
+        </a>
+
+        <!-- 8 -->
+        <a data-project="naver-shopping-redesign" class="work-item work-card work-card--col6 card-purple" data-cat="uxui">
+          <div class="work-card__bg"></div>
+          <div class="card-visual">NV</div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">UX/UI Design · 2022</div>
+              <div class="work-card__title">Naver Shopping Redesign</div>
+              <div class="work-card__arrow">View Project →</div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       CTA
+  ================================================ -->
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="cta-band__glow"></div>
+      <h2>다음 프로젝트는<br><span class="accent">당신의 것</span>입니다</h2>
+      <p>함께 만들어갈 이야기가 있다면 언제든지 연락해주세요.</p>
+      <a href="contact.html" class="btn btn--accent">
+        Contact Me
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo">HY<span>.</span></div>
+          <div class="footer__tagline">Visual Designer based in Seoul</div>
+        </div>
+        <nav class="footer__links">
+          <a href="works.html">Works</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="footer__social">
+          <a href="#" title="Instagram">Ig</a>
+          <a href="#" title="Behance">Be</a>
+          <a href="#" title="LinkedIn">Li</a>
+          <a href="#" title="Dribbble">Dr</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Hayeon Lee. All rights reserved.</span>
+        <a href="mailto:arkly.onoff@gmail.com" class="footer__email">arkly.onoff@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

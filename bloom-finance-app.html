@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Enterprise Data Warehouse — Hayeon Lee</title>
+  <meta name="description" content="대기업 데이터 웨어하우스 운영 대시보드 UX/UI 케이스 스터디. 보안상 더미 데이터로 구성된 간접 시연입니다." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="case-page">
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">HY<span>.</span></a>
+      <div class="nav__menu">
+        <a href="works.html" class="nav__link">Works</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <a href="contact.html" class="nav__cta">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+      </a>
+      <button class="nav__hamburger" id="hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav__mobile-menu" id="mobileMenu">
+    <a href="index.html" class="nav__mobile-link">Home</a>
+    <a href="works.html" class="nav__mobile-link">Works</a>
+    <a href="about.html" class="nav__mobile-link">About</a>
+    <a href="contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__num">Works / Case Study</div>
+      <div class="page-hero__flex">
+        <h1 class="page-hero__title">
+          ENTERPRISE<br><span class="accent">DATA WAREHOUSE</span>
+        </h1>
+        <p class="page-hero__desc">
+          대기업 데이터 웨어하우스 운영 조직을 위한 집계·품질·SLA Admin Data Warehouse UX/UI입니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section case-section">
+    <div class="container">
+      <div class="case-meta reveal">
+        <div class="case-meta__item">
+          <div class="case-meta__label">Year</div>
+          <div class="case-meta__value">2025</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__label">Role</div>
+          <div class="case-meta__value">UX/UI Design</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__label">Scope</div>
+          <div class="case-meta__value">Data Warehouse Ops</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__label">Focus</div>
+          <div class="case-meta__value">Monitoring &amp; Governance</div>
+        </div>
+      </div>
+
+      <div class="case-copy reveal reveal--d1">
+        <p>수십 개 부서의 데이터 운영 현황과 배치 수행 결과, 권한·거버넌스 상태를 통합적으로 관리할 수 있도록 정보 우선순위와 시각 계층을 재설계했습니다.</p>
+        <p>운영자는 배치 실패·지연 구간과 시스템 이상 현황을 빠르게 식별할 수 있으며, 데이터 관리 조직은 품질·권한·감사 이력을 효율적으로 추적할 수 있습니다.</p>
+        <p>또한 메타데이터 조회, 사용자 테이블 관리, 모니터링 대시보드, 결재·권한 프로세스를 하나의 포털 경험으로 통합해 데이터 업무 접근성과 운영 효율을 개선했습니다.</p>
+        <p>실제 시스템·데이터·고객 정보는 포함하지 않았으며, 아래 화면은 포털 리디자인 기반의 포트폴리오용 더미 시안입니다.</p>
+      </div>
+
+      <div class="case-notice reveal reveal--d2">
+        <strong>Security Notice</strong>
+        <p>본 페이지의 수치·도메인·파이프라인명은 모두 가상 데이터이며, 대기업 보안 정책에 따라 실제 파일·화면·링크는 연결하지 않습니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section case-dashboard-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label">Dummy Dashboard</div>
+          <h2 class="section-title">운영 <span class="accent">스냅샷</span></h2>
+        </div>
+        <p class="case-dashboard__caption">도메인 필터를 바꿔 더미 지표와 파이프라인 목록이 어떻게 갱신되는지 확인해 보세요.</p>
+      </div>
+
+      <div class="dwh-dashboard reveal" id="dwhDashboard">
+        <div class="dwh-dashboard__top">
+          <div>
+            <div class="dwh-dashboard__eyebrow">Enterprise DWH / Ops Console</div>
+            <h3 class="dwh-dashboard__title">Daily Warehouse Health</h3>
+          </div>
+          <div class="dwh-dashboard__status">
+            <span class="dwh-dashboard__status-dot"></span>
+            Snapshot · Dummy Data
+          </div>
+        </div>
+
+        <div class="dwh-dashboard__filters" role="tablist" aria-label="도메인 필터">
+          <button type="button" class="dwh-filter is-active" data-domain="all" role="tab" aria-selected="true">All Domains</button>
+          <button type="button" class="dwh-filter" data-domain="sales" role="tab" aria-selected="false">Sales</button>
+          <button type="button" class="dwh-filter" data-domain="finance" role="tab" aria-selected="false">Finance</button>
+          <button type="button" class="dwh-filter" data-domain="ops" role="tab" aria-selected="false">Operations</button>
+        </div>
+
+        <div class="dwh-dashboard__kpis">
+          <article class="dwh-kpi">
+            <div class="dwh-kpi__label">Active Pipelines</div>
+            <div class="dwh-kpi__value" data-kpi="pipelines">128</div>
+            <div class="dwh-kpi__delta is-up">+4.2% vs yesterday</div>
+          </article>
+          <article class="dwh-kpi">
+            <div class="dwh-kpi__label">Data Quality Score</div>
+            <div class="dwh-kpi__value" data-kpi="quality">98.4%</div>
+            <div class="dwh-kpi__delta is-up">+0.6pt</div>
+          </article>
+          <article class="dwh-kpi">
+            <div class="dwh-kpi__label">SLA Compliance</div>
+            <div class="dwh-kpi__value" data-kpi="sla">99.1%</div>
+            <div class="dwh-kpi__delta is-down">-0.2pt</div>
+          </article>
+          <article class="dwh-kpi">
+            <div class="dwh-kpi__label">Open Incidents</div>
+            <div class="dwh-kpi__value" data-kpi="incidents">3</div>
+            <div class="dwh-kpi__delta is-neutral">2 critical</div>
+          </article>
+        </div>
+
+        <div class="dwh-dashboard__grid">
+          <article class="dwh-panel dwh-panel--chart">
+            <div class="dwh-panel__head">
+              <h4>Ingestion Volume</h4>
+              <span>Last 24h · TB</span>
+            </div>
+            <svg class="dwh-chart" viewBox="0 0 560 180" role="img" aria-label="더미 수집량 추이 차트">
+              <defs>
+                <linearGradient id="dwhArea" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="rgba(90, 60, 250, 0.45)" />
+                  <stop offset="100%" stop-color="rgba(90, 60, 250, 0)" />
+                </linearGradient>
+              </defs>
+              <path class="dwh-chart__area" d="M0 140 L70 118 L140 126 L210 92 L280 104 L350 68 L420 82 L490 54 L560 72 L560 180 L0 180 Z" fill="url(#dwhArea)" />
+              <path class="dwh-chart__line" d="M0 140 L70 118 L140 126 L210 92 L280 104 L350 68 L420 82 L490 54 L560 72" fill="none" stroke="#9B82FF" stroke-width="3" stroke-linecap="round" />
+            </svg>
+          </article>
+
+          <article class="dwh-panel dwh-panel--list">
+            <div class="dwh-panel__head">
+              <h4>Pipeline Alerts</h4>
+              <span>Priority queue</span>
+            </div>
+            <ul class="dwh-alert-list">
+              <li><span class="dwh-alert-list__tag is-warn">Delay</span> mart_sales_daily refresh exceeded SLA by 12m</li>
+              <li><span class="dwh-alert-list__tag is-info">Quality</span> null ratio spike detected in dim_customer</li>
+              <li><span class="dwh-alert-list__tag is-ok">Resolved</span> finance ledger sync recovered automatically</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="dwh-panel dwh-panel--table">
+          <div class="dwh-panel__head">
+            <h4>Pipeline Registry</h4>
+            <span>Filtered by domain</span>
+          </div>
+          <div class="dwh-table-wrap">
+            <table class="dwh-table">
+              <thead>
+                <tr>
+                  <th>Pipeline</th>
+                  <th>Domain</th>
+                  <th>Status</th>
+                  <th>Refresh</th>
+                  <th>Owner</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr data-domain="sales">
+                  <td>mart_sales_daily</td>
+                  <td>Sales</td>
+                  <td><span class="dwh-status is-warn">Delayed</span></td>
+                  <td>06:12</td>
+                  <td>Ops-A</td>
+                </tr>
+                <tr data-domain="finance">
+                  <td>ledger_recon_hourly</td>
+                  <td>Finance</td>
+                  <td><span class="dwh-status is-ok">Healthy</span></td>
+                  <td>05:58</td>
+                  <td>Fin-Data</td>
+                </tr>
+                <tr data-domain="ops">
+                  <td>infra_metrics_stream</td>
+                  <td>Operations</td>
+                  <td><span class="dwh-status is-ok">Healthy</span></td>
+                  <td>Live</td>
+                  <td>Platform</td>
+                </tr>
+                <tr data-domain="sales">
+                  <td>campaign_attribution</td>
+                  <td>Sales</td>
+                  <td><span class="dwh-status is-ok">Healthy</span></td>
+                  <td>05:40</td>
+                  <td>Growth</td>
+                </tr>
+                <tr data-domain="finance">
+                  <td>risk_exposure_mart</td>
+                  <td>Finance</td>
+                  <td><span class="dwh-status is-risk">Review</span></td>
+                  <td>05:22</td>
+                  <td>Risk</td>
+                </tr>
+                <tr data-domain="ops">
+                  <td>capacity_forecast</td>
+                  <td>Operations</td>
+                  <td><span class="dwh-status is-ok">Healthy</span></td>
+                  <td>04:55</td>
+                  <td>Capacity</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="cta-band__glow"></div>
+      <h2>다른 프로젝트도<br><span class="accent">살펴보세요</span></h2>
+      <p>Works 페이지에서 더 많은 케이스를 확인할 수 있습니다.</p>
+      <a href="works.html" class="btn btn--accent">
+        Back to Works
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo">HY<span>.</span></div>
+          <div class="footer__tagline">Visual Designer based in Seoul</div>
+        </div>
+        <nav class="footer__links">
+          <a href="works.html">Works</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/arkly__/" title="Instagram" target="_blank" rel="noopener noreferrer">Ig</a>
+          <a href="https://www.linkedin.com/in/hayeon-lee-62375125b" title="LinkedIn" target="_blank" rel="noopener noreferrer">Li</a>
+          <a href="https://dribbble.com/jisoolee" title="Dribbble" target="_blank" rel="noopener noreferrer">Dr</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Hayeon Lee. All rights reserved.</span>
+        <a href="mailto:arkly.onoff@gmail.com" class="footer__email">arkly.onoff@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

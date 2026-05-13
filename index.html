@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hayeon Lee — Visual Designer</title>
+  <meta name="description" content="Hayeon Lee | UI/UX & Visual Designer based in Seoul. Crafting digital experiences with intention." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ================================================
+       NAVIGATION
+  ================================================ -->
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">HY<span>.</span></a>
+      <div class="nav__menu">
+        <a href="works.html" class="nav__link">Works</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <a href="contact.html" class="nav__cta">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+      </a>
+      <button class="nav__hamburger" id="hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile Menu -->
+  <div class="nav__mobile-menu" id="mobileMenu">
+    <a href="index.html" class="nav__mobile-link">Home</a>
+    <a href="works.html" class="nav__mobile-link">Works</a>
+    <a href="about.html" class="nav__mobile-link">About</a>
+    <a href="contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <!-- ================================================
+       HERO
+  ================================================ -->
+  <section class="hero">
+    <div class="hero__deco"></div>
+    <div class="hero__deco-2"></div>
+    <div class="container hero__content">
+      <div class="hero__tag">
+        <span class="tag tag--accent">✦ Seoul, Korea</span>
+      </div>
+      <h1 class="hero__heading">
+        <span class="line">VISUAL</span>
+        <span class="line accent">DESIGNER</span>
+        <span class="line outline">PORTFOLIO</span>
+      </h1>
+      <div class="hero__bottom">
+        <div class="hero__desc">
+          <p>UI/UX 디자인과 브랜드 아이덴티티를 중심으로, 의미 있는 디지털 경험을 설계합니다. 사용자와 브랜드 사이의 연결을 섬세하게 만들어 갑니다.</p>
+          <a href="works.html" class="btn btn--primary">
+            Works 보기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+          </a>
+        </div>
+        <div class="hero__meta">
+          <div class="hero__status">
+            <div class="hero__status-dot"></div>
+            프리랜서 가능
+          </div>
+          <div class="hero__scroll">
+            <div class="hero__scroll-line"></div>
+            Scroll
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       TICKER
+  ================================================ -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker__track">
+      <!-- Duplicated for seamless loop -->
+      <span class="ticker__item">UI/UX Design <span class="ticker__sep"></span></span>
+      <span class="ticker__item">Brand Identity <span class="ticker__sep"></span></span>
+      <span class="ticker__item">Web Design <span class="ticker__sep"></span></span>
+      <span class="ticker__item">Motion Design <span class="ticker__sep"></span></span>
+      <span class="ticker__item">Product Design <span class="ticker__sep"></span></span>
+      <span class="ticker__item">Visual Communication <span class="ticker__sep"></span></span>
+      <span class="ticker__item">UI/UX Design <span class="ticker__sep"></span></span>
+      <span class="ticker__item">Brand Identity <span class="ticker__sep"></span></span>
+      <span class="ticker__item">Web Design <span class="ticker__sep"></span></span>
+      <span class="ticker__item">Motion Design <span class="ticker__sep"></span></span>
+      <span class="ticker__item">Product Design <span class="ticker__sep"></span></span>
+      <span class="ticker__item">Visual Communication <span class="ticker__sep"></span></span>
+    </div>
+  </div>
+
+  <!-- ================================================
+       FEATURED WORKS
+  ================================================ -->
+  <section class="section" id="featured">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label">Selected Works</div>
+          <h2 class="section-title">최근 <span class="accent">프로젝트</span></h2>
+        </div>
+        <a href="works.html" class="btn btn--outline">
+          모든 작업 보기
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+        </a>
+      </div>
+
+      <div class="works-grid">
+
+        <!-- Card 1: Large -->
+        <a data-project="bloom-finance-app" class="work-card work-card--col8 card-dark card-dwh reveal">
+          <div class="work-card__bg"></div>
+          <div class="card-visual">
+            <div class="card-dwh-preview-stage" aria-hidden="true">
+              <div class="card-dwh-preview">
+              <div class="card-dwh-preview__frame">
+                <aside class="card-dwh-preview__rail" aria-hidden="true">
+                  <span class="card-dwh-preview__icon is-active"></span>
+                  <span class="card-dwh-preview__icon"></span>
+                  <span class="card-dwh-preview__icon"></span>
+                  <span class="card-dwh-preview__icon"></span>
+                  <span class="card-dwh-preview__icon"></span>
+                  <span class="card-dwh-preview__icon"></span>
+                </aside>
+                <div class="card-dwh-preview__main">
+                  <div class="card-dwh-preview__row card-dwh-preview__row--top">
+                    <article class="card-dwh-preview__card card-dwh-preview__card--gauge">
+                      <p class="card-dwh-preview__label">Batch Success</p>
+                      <div class="card-dwh-preview__gauge" aria-hidden="true"><span>92%</span></div>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--chart">
+                      <p class="card-dwh-preview__label">Query Latency</p>
+                      <div class="card-dwh-preview__lines" aria-hidden="true"></div>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--feed">
+                      <p class="card-dwh-preview__label">Alerts</p>
+                      <ul class="card-dwh-preview__feed">
+                        <li><span>Batch</span> mart_sales delayed</li>
+                        <li><span>Auth</span> approval pending</li>
+                        <li><span>SLA</span> finance mart at risk</li>
+                      </ul>
+                    </article>
+                  </div>
+                  <div class="card-dwh-preview__row card-dwh-preview__row--metrics">
+                    <article class="card-dwh-preview__card card-dwh-preview__card--metric">
+                      <p class="card-dwh-preview__label">Active Pipelines</p>
+                      <strong>128</strong>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--metric">
+                      <p class="card-dwh-preview__label">SLA Compliance</p>
+                      <strong>99.1%</strong>
+                    </article>
+                  </div>
+                  <article class="card-dwh-preview__card card-dwh-preview__card--wide">
+                    <p class="card-dwh-preview__label">Pipeline Health Map</p>
+                    <div class="card-dwh-preview__map" aria-hidden="true">
+                      <span></span><span></span><span></span><span></span>
+                    </div>
+                  </article>
+                  <div class="card-dwh-preview__row card-dwh-preview__row--bottom">
+                    <article class="card-dwh-preview__card card-dwh-preview__card--list">
+                      <p class="card-dwh-preview__label">Top Tables</p>
+                      <ul>
+                        <li>dim_customer</li>
+                        <li>fact_orders</li>
+                        <li>dim_product</li>
+                        <li>dim_channel</li>
+                      </ul>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--bars">
+                      <p class="card-dwh-preview__label">Usage by Domain</p>
+                      <div class="card-dwh-preview__bars" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                      </div>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--queue">
+                      <p class="card-dwh-preview__label">Approvals</p>
+                      <ul>
+                        <li>Role request</li>
+                        <li>Table access</li>
+                        <li>Scope review</li>
+                        <li>Partition change</li>
+                      </ul>
+                    </article>
+                  </div>
+                  <div class="card-dwh-preview__row card-dwh-preview__row--footer">
+                    <article class="card-dwh-preview__card card-dwh-preview__card--timeline">
+                      <p class="card-dwh-preview__label">Recent Jobs</p>
+                      <ul class="card-dwh-preview__timeline">
+                        <li><span>02:14</span> mart_sales refresh complete</li>
+                        <li><span>02:02</span> dim_customer sync queued</li>
+                        <li><span>01:48</span> fact_orders load retrying</li>
+                        <li><span>01:31</span> finance mart validation</li>
+                      </ul>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--tags">
+                      <p class="card-dwh-preview__label">Domain Coverage</p>
+                      <div class="card-dwh-preview__tags" aria-hidden="true">
+                        <span>Sales</span>
+                        <span>Finance</span>
+                        <span>Ops</span>
+                        <span>HR</span>
+                        <span>Product</span>
+                      </div>
+                    </article>
+                    <article class="card-dwh-preview__card card-dwh-preview__card--spark">
+                      <p class="card-dwh-preview__label">Failure Trend</p>
+                      <div class="card-dwh-preview__spark" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span></div>
+                    </article>
+                  </div>
+                  <div class="card-dwh-preview__footer" aria-hidden="true">
+                    <span>mart_sales · OK</span>
+                    <span>dim_customer · Retry</span>
+                    <span>fact_orders · OK</span>
+                    <span>finance_mart · Warn</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            </div>
+          </div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">UX/UI Design · 2025</div>
+              <div class="work-card__title">Enterprise Data Warehouse</div>
+              <div class="work-card__arrow">View Project →</div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 2: Tall -->
+        <a data-project="hana-studio" class="work-card work-card--col4 card-purple card-hana reveal reveal--d1">
+          <div class="work-card__bg"></div>
+          <div class="card-visual">
+            <img src="assets/hana-studio-thumb.jpg" alt="" class="card-visual__thumb" width="800" height="600" />
+          </div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">Brand / Space · 2026</div>
+              <div class="work-card__title">Arkly Studio</div>
+              <div class="work-card__arrow">Local Seoul 진행 중 →</div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 3: Medium -->
+        <a data-project="grmap" class="work-card work-card--col6 card-warm-light card-grmap reveal reveal--d2">
+          <div class="work-card__bg"></div>
+          <div class="card-visual">
+            <div class="card-grmap-preview" aria-hidden="true">
+              <div class="card-grmap-preview__map">
+                <span class="card-grmap-preview__grid"></span>
+                <span class="card-grmap-preview__route"></span>
+                <span class="card-grmap-preview__pulse"></span>
+                <span class="card-grmap-preview__hub"></span>
+                <span class="card-grmap-preview__block"></span>
+                <span class="card-grmap-preview__weather"></span>
+              </div>
+              <div class="card-grmap-preview__dock">
+                <span>Dock A</span>
+                <span>Dock B</span>
+                <span>Queue</span>
+              </div>
+            </div>
+          </div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">UX/UI Design · 2026</div>
+              <div class="work-card__title">GRmap</div>
+              <div class="work-card__arrow">물류 디지털화 진행 중 →</div>
+            </div>
+          </div>
+        </a>
+
+        <!-- Card 4: Medium -->
+        <a data-project="pulse-motion" class="work-card work-card--col6 card-black card-ctas reveal reveal--d3">
+          <div class="work-card__bg"></div>
+          <div class="card-visual">
+            <div class="card-ctas-preview" aria-hidden="true">
+              <span class="card-ctas-preview__grid"></span>
+              <span class="card-ctas-preview__scan"></span>
+              <div class="card-ctas-preview__shield">
+                <span class="card-ctas-preview__shield-core"></span>
+                <span class="card-ctas-preview__ring"></span>
+                <span class="card-ctas-preview__ring"></span>
+              </div>
+              <span class="card-ctas-preview__node card-ctas-preview__node--1"></span>
+              <span class="card-ctas-preview__node card-ctas-preview__node--2"></span>
+              <span class="card-ctas-preview__node card-ctas-preview__node--3"></span>
+              <span class="card-ctas-preview__lock"></span>
+            </div>
+          </div>
+          <div class="work-card__overlay">
+            <div class="work-card__info">
+              <div class="work-card__cat">Motion Design · 2023</div>
+              <div class="work-card__title">C-TAS</div>
+              <div class="work-card__arrow">View Project →</div>
+            </div>
+          </div>
+        </a>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       ABOUT TEASER
+  ================================================ -->
+  <section class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="about-teaser">
+        <div class="about-teaser__image reveal">
+          <div class="about-teaser__image-inner">
+            <div class="about-placeholder">JS</div>
+          </div>
+        </div>
+        <div class="about-teaser__content reveal reveal--d1">
+          <div class="section-label">About Me</div>
+          <h2>디자인으로 세상과<br><span style="color:var(--accent)">소통</span>합니다</h2>
+          <p>5년 이상의 경험을 바탕으로 UI/UX 디자인, 브랜드 아이덴티티, 디지털 프로덕트 전반에 걸쳐 작업해왔습니다. 기능과 미학 사이의 균형을 찾으며, 사용자 중심의 경험을 설계합니다.</p>
+          <p>Kakao, Naver 등 국내 주요 IT 기업과 협력하며 다양한 스케일의 프로젝트를 이끌었습니다.</p>
+          <a href="about.html" class="btn btn--outline" style="margin-top: 12px;">
+            더 알아보기
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+          </a>
+          <div class="about-teaser__stats">
+            <div>
+              <div class="stat__num">5<em>+</em></div>
+              <div class="stat__label">Years of Experience</div>
+            </div>
+            <div>
+              <div class="stat__num">80<em>+</em></div>
+              <div class="stat__label">Projects Done</div>
+            </div>
+            <div>
+              <div class="stat__num">30<em>+</em></div>
+              <div class="stat__label">Clients Worked</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       CTA BAND
+  ================================================ -->
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="cta-band__glow"></div>
+      <h2>새로운 프로젝트를<br><span class="accent">함께</span> 시작해요</h2>
+      <p>좋은 디자인은 좋은 대화에서 시작됩니다. 언제든지 연락 주세요.</p>
+      <a href="contact.html" class="btn btn--accent">
+        Contact Me
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo">HY<span>.</span></div>
+          <div class="footer__tagline">Visual Designer based in Seoul</div>
+        </div>
+        <nav class="footer__links">
+          <a href="works.html">Works</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/arkly__/" title="Instagram" target="_blank" rel="noopener noreferrer">Ig</a>
+          <a href="https://www.linkedin.com/in/hayeon-lee-62375125b" title="LinkedIn" target="_blank" rel="noopener noreferrer">Li</a>
+          <a href="https://dribbble.com/jisoolee" title="Dribbble" target="_blank" rel="noopener noreferrer">Dr</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Hayeon Lee. All rights reserved.</span>
+        <a href="mailto:arkly.onoff@gmail.com" class="footer__email">arkly.onoff@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="projects.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
