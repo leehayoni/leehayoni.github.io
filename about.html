@@ -4,358 +4,77 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>About — Hayeon Lee</title>
-  <meta name="description" content="Hayeon Lee에 대해 더 알아보세요. 서울을 기반으로 활동하는 UI/UX & Visual Designer." />
-  <link rel="stylesheet" href="style.css" />
+  <meta name="description" content="이하연 — 디자인 시스템, Figma 플러그인, 디자인 엔지니어링을 하는 15년 차 디자이너." />
+  <link rel="stylesheet" href="home.css?v=3" />
 </head>
 <body>
-
-  <!-- ================================================
-       NAVIGATION
-  ================================================ -->
-  <nav class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo">HY<span>.</span></a>
-      <div class="nav__menu">
-        <a href="works.html" class="nav__link">Works</a>
-        <a href="about.html" class="nav__link">About</a>
-        <a href="contact.html" class="nav__link">Contact</a>
-      </div>
-      <a href="contact.html" class="nav__cta">
-        Get in touch
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
-      </a>
-      <button class="nav__hamburger" id="hamburger" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <div class="nav__mobile-menu" id="mobileMenu">
-    <a href="index.html" class="nav__mobile-link">Home</a>
-    <a href="works.html" class="nav__mobile-link">Works</a>
-    <a href="about.html" class="nav__mobile-link">About</a>
-    <a href="contact.html" class="nav__mobile-link">Contact</a>
-  </div>
-
-  <!-- ================================================
-       PAGE HERO
-  ================================================ -->
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-hero__num">02 / About</div>
-      <div class="page-hero__flex">
-        <h1 class="page-hero__title">
-          ABOUT<br><span class="accent">ME</span>
-        </h1>
-        <p class="page-hero__desc">
-          디자인을 통해 사람과 기술, 브랜드를 연결합니다. 사용자의 시선으로 문제를 바라보고, 데이터와 직관 사이에서 최선의 답을 찾아갑니다.
-        </p>
+  <header class="hnav">
+    <div class="wrap">
+      <nav class="hnav__l"><a href="index.html" class="is-home"><span class="key">H</span><span class="lbl">Home</span></a><a href="works.html" class=""><span class="key">W</span><span class="lbl">Work</span></a><a href="works.html#games" class=""><span class="key">P</span><span class="lbl">Play</span></a><a href="about.html" class="is-on "><span class="key">A</span><span class="lbl">About</span></a></nav>
+      <div class="hnav__r">
+        <a href="mailto:arkly.onoff@gmail.com" class="hide-m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Contact</a>
+        <a href="contact.html" class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg>Get in touch</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ================================================
-       BIO
-  ================================================ -->
-  <section class="section">
-    <div class="container">
-      <div class="about-bio">
-        <div class="about-bio__image reveal">
-          <div class="about-bio__image-inner">
-            <div class="about-bio__ph">JS</div>
+  <main class="wrap">
+    <section class="whead">
+      <h1><b>About</b> — 디자인 시스템을 측정하고, 반복 작업을 도구로 만들고, 디자인과 코드 사이의 차이를 줄입니다.</h1>
+    </section>
+    <section class="rows" style="padding-top:20px">
+      <div class="row">
+        <h3>이하연<br><span class="row__sub">Hayeon Lee · Design System · Design Engineer</span></h3>
+        <div class="story">
+          <div>
+            <p>안녕하세요. 서울에서 일하는 15년 차 디자이너 이하연입니다. 광고 후반 작업과 모션 그래픽으로 시작해 디지털 사이니지, 프로덕트 UI/UX를 거쳐 지금은 디자인 시스템과 디자인 엔지니어링을 중심으로 일합니다.</p>
+            <p>단군소프트에서 국내 대기업을 대상으로 Figma 엔터프라이즈 도입과 디자인 라이브러리 운영 방식을 컨설팅했고, 이후 그때 본 문제를 직접 풀기 위해 디자인 시스템 진단 Figma 플러그인을 개발해 배포했습니다.</p>
+            <p>최근에는 AI 에이전트 허브의 테마·컴포넌트 구조를 설계하고 React로 직접 구현했으며, Claude Code와 MCP로 디자인에서 코드까지 이어지는 흐름을 자동화하고 있습니다.</p>
+            <div class="chips"><span class="chip">Design System</span><span class="chip">Figma Plugin</span><span class="chip">Design Engineering</span><span class="chip">AI Workflow</span><span class="chip">React · TypeScript</span></div>
           </div>
-        </div>
-        <div class="reveal reveal--d1">
-          <div class="about-bio__name">이하연<br><span style="font-size:0.55em; font-weight:500; color:var(--gray-400)">Hayeon Lee</span></div>
-          <div class="about-bio__title-text">Senior UI/UX & Visual Designer</div>
-          <div class="about-bio__text">
-            <p>안녕하세요. 서울을 기반으로 활동하는 UI/UX 및 비주얼 디자이너 이하연입니다. 10년 이상의 디자인 경험을 통해 핀테크, 이커머스, 엔터프라이즈 데이터 웨어하우스 리디자인 등 다양한 분야의 디지털 프로덕트를 설계해왔습니다.</p>
-            <p>저는 단순히 아름다운 화면을 만드는 것이 아니라, 사용자가 직관적으로 이해하고 즐겁게 사용할 수 있는 경험을 설계하는 것에 집중합니다. 리서치에서 시작해 프로토타이핑, 개발 핸드오프까지 전 과정에 주도적으로 참여합니다.</p>
-            <p>현재 프리랜서로 활동하며 스타트업부터 대기업까지 다양한 클라이언트와 함께하고 있습니다.</p>
-          </div>
-          <div class="about-bio__tags">
-            <span class="tag tag--accent">UI/UX Design</span>
-            <span class="tag tag--accent">Brand Identity</span>
-            <span class="tag tag--light">Figma</span>
-            <span class="tag tag--light">Prototyping</span>
-            <span class="tag tag--light">Design System</span>
-            <span class="tag tag--light">User Research</span>
-            <span class="tag tag--dark">Available</span>
-          </div>
+          <img src="assets/profile.png" alt="이하연">
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ================================================
-       SKILLS
-  ================================================ -->
-  <section class="section" style="background: var(--gray-50); padding-top: var(--section-gap); padding-bottom: var(--section-gap);">
-    <div class="container">
-      <div class="section-header reveal">
-        <div>
-          <div class="section-label">Skills</div>
-          <h2 class="section-title">역량 &amp; <span class="accent">툴</span></h2>
+      <div class="row">
+        <h3>Skills</h3>
+        <div class="cols skills"><div><b>Design System</b><span>Token · Theming 구조 설계</span><span>Component Architecture</span><span>Figma Variables · Library 운영</span><span>Pattern 기준화 · 가이드</span></div><div><b>Plugin & AI</b><span>Figma Plugin API</span><span>Claude Code · MCP</span><span>Figma Community 배포</span><span>라이선스 서버 구축 (Vercel)</span></div><div><b>Engineering</b><span>React · TypeScript</span><span>MUI · Tailwind · Shadcn</span><span>Vite · Vercel</span><span>HTML · CSS</span></div><div><b>Visual & Motion</b><span>Figma · ProtoPie</span><span>After Effects · Premiere</span><span>Photoshop · Illustrator</span><span>컬러리스트 산업기사</span></div></div>
+      </div>
+      <div class="row">
+        <h3>Experience</h3>
+        <ul class="tline">
+            <li><span class="tl__p">2026.01 — 2026.07</span><div><b>Product Designer</b> <em>LG전자</em><p>LOMA AGENT — 마케팅 AI 에이전트 5종 허브 웹 UI 설계·퍼블리싱. 다크/라이트 테마 시스템과 재사용 컴포넌트 구조 설계, Claude Code·MCP로 디자인-개발 워크플로우 자동화.</p></div></li>
+            <li><span class="tl__p">2025.10 — 2026.01</span><div><b>Product Designer</b> <em>현대카드</em><p>BI 포털 UI/UX 리디자인 및 클라우드 이관. 메타데이터 조회 화면을 공통 레이아웃 패턴으로 기준화하고 React·Vite 프로토타입으로 개발팀과 검증.</p></div></li>
+            <li><span class="tl__p">2025.06 — Present</span><div><b>Product Designer / Design Engineer</b> <em>개인 프로젝트</em><p>Design System AI · Auditor(디자인 시스템 진단 Figma 플러그인), Array Canvas(레이아웃 자동화 Figma 플러그인), Goleu AI(AI 빌더용 기술 스택 추천 서비스) 기획·디자인·개발·배포.</p></div></li>
+            <li><span class="tl__p">2024.04 — 2024.12</span><div><b>UI/UX Mentor</b> <em>신한 커리어업 · 팀스파르타</em><p>UX/UI 직무 강의와 멘토링, 기업 과제 팀 프로젝트 리딩.</p></div></li>
+            <li><span class="tl__p">2022.12 — 2024.04</span><div><b>UI/UX Consultant</b> <em>단군소프트</em><p>국내 대기업 대상 Figma Enterprise·Organization 플랜 데모와 디자인 라이브러리 운영 방식 컨설팅(기술영업). 디자인·개발 협업 워크플로우 분석 및 도구 교육.</p></div></li>
+            <li><span class="tl__p">2022.09 — 2022.12</span><div><b>Visualization Team Lead</b> <em>CBCM</em><p>정책 연구 보고서 시각화 리드, 수출입 산업동향 대시보드 UI/UX 기획·디자인.</p></div></li>
+            <li><span class="tl__p">2020.12 — 2022.01</span><div><b>UI/UX Designer</b> <em>주식회사 바렌츠</em><p>프로덕트 정보 구조 설계부터 UX/UI, 핸드오프까지 리드. 광고·런칭 영상 등 통합 비주얼 디렉션.</p></div></li>
+            <li><span class="tl__p">2011.04 — 2020.11</span><div><b>Motion · Content Designer</b> <em>애스앤아이 포스트 프로덕션 · 메디비젼 · 문화미디어랩 · 굿프레임</em><p>광고 후반 작업, VFX, 디지털 사이니지 UI/UX 기획, 공공기관 홍보 영상 제작.</p></div></li>
+        </ul>
+      </div>
+      <div class="row">
+        <h3>Shipped</h3>
+        <div class="cols">
+          <div><b>Design System AI</b><span>Figma Community</span><i>디자인 시스템 진단 플러그인</i></div>
+          <div><b>Design System AI – Auditor</b><span>Figma Community</span><i>심화 진단 · 라이선스</i></div>
+          <div><b>Array Canvas</b><span>Figma Community</span><i>레이아웃 자동 배열 플러그인</i></div>
+          <div><b>Goleu AI</b><span>Web</span><i>AI 빌더용 스택 추천</i></div>
         </div>
       </div>
-
-      <div class="skills-grid">
-        <div class="reveal">
-          <div class="skill-category__title">Design</div>
-          <ul class="skill-list">
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">Figma</span>
-                <span class="skill-item__pct">95%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.95"></div></div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">Adobe Illustrator</span>
-                <span class="skill-item__pct">90%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.90"></div></div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">Adobe Photoshop</span>
-                <span class="skill-item__pct">88%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.88"></div></div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">After Effects</span>
-                <span class="skill-item__pct">80%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.80"></div></div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="reveal reveal--d1">
-          <div class="skill-category__title">Prototyping & UX</div>
-          <ul class="skill-list">
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">Principle / Framer</span>
-                <span class="skill-item__pct">85%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.85"></div></div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">User Research</span>
-                <span class="skill-item__pct">90%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.90"></div></div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">Design System</span>
-                <span class="skill-item__pct">92%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.92"></div></div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">Usability Testing</span>
-                <span class="skill-item__pct">82%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.82"></div></div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="reveal reveal--d2">
-          <div class="skill-category__title">Development</div>
-          <ul class="skill-list">
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">HTML / CSS</span>
-                <span class="skill-item__pct">80%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.80"></div></div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">React</span>
-                <span class="skill-item__pct">65%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.65"></div></div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">Webflow</span>
-                <span class="skill-item__pct">88%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.88"></div></div>
-            </li>
-          </ul>
-        </div>
-
-        <div class="reveal reveal--d3">
-          <div class="skill-category__title">Brand & Print</div>
-          <ul class="skill-list">
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">Brand Identity</span>
-                <span class="skill-item__pct">93%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.93"></div></div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">Typography</span>
-                <span class="skill-item__pct">90%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.90"></div></div>
-            </li>
-            <li class="skill-item">
-              <div class="skill-item__header">
-                <span class="skill-item__name">Print / Editorial</span>
-                <span class="skill-item__pct">78%</span>
-              </div>
-              <div class="skill-bar"><div class="skill-bar__fill" style="--pct: 0.78"></div></div>
-            </li>
-          </ul>
+      <div class="row">
+        <h3>Contact</h3>
+        <div class="endcta">
+          <p>같이 만들어요. 여러분의 아이디어를 현실로 구현하는 데 함께하고 싶습니다.</p>
+          <a href="contact.html" class="pill">Contact Me</a>
         </div>
       </div>
-    </div>
-  </section>
-
-  <!-- ================================================
-       EXPERIENCE TIMELINE
-  ================================================ -->
-  <section class="section">
-    <div class="container">
-      <div class="section-header reveal">
-        <div>
-          <div class="section-label">Experience</div>
-          <h2 class="section-title">경력 <span class="accent">사항</span></h2>
-        </div>
-      </div>
-
-      <div class="timeline reveal">
-        <div class="timeline-item">
-          <div class="timeline-item__period">2023 — Present</div>
-          <div class="timeline-item__role">Senior UX Designer</div>
-          <div class="timeline-item__company">Seoul, Korea</div>
-          <div class="timeline-item__desc">마케팅 플랫폼 UX 리드. 사용자 리서치 기반의 인터페이스 개선, 디자인 시스템 구축 및 유지관리. 월간 3천만 사용자 대상 프로덕트 설계.</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-item__period">2020— 2026</div>
-          <div class="timeline-item__role">UI/UX Designer</div>
-          <div class="timeline-item__company">LG Electronics Corp. · Yeongdeungpo-gu, Korea</div>
-          <div class="timeline-item__desc">현대카드, LG전자 디자인 프로젝트 주도. A/B 테스팅을 통한 전환율 23% 개선 달성. 글로벌 서비스 다국어 UX 가이드라인 수립.</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-item__period">2019 — 2023</div>
-          <div class="timeline-item__role">Design System Consultant & Designer</div>
-          <div class="timeline-item__company">TBWA Korea · Seoul, Korea</div>
-          <div class="timeline-item__desc">현대자동차, 삼성전자 등 주요 클라이언트 디지털 캠페인 비주얼 디자인. 브랜드 아이덴티티 가이드라인 제작 및 적용.</div>
-        </div>
-        <div class="timeline-item">
-          <div class="timeline-item__period">2011 — 2019</div>
-          <div class="timeline-item__role">Graphic Design Intern → Junior Designer</div>
-          <div class="timeline-item__company">Studio Parallel · Seoul, Korea</div>
-          <div class="timeline-item__desc">소규모 스튜디오에서의 브랜딩, 편집 디자인, 웹사이트 시각 디자인 전반을 경험. 독립 클라이언트 프로젝트 다수 진행.</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================
-       AWARDS
-  ================================================ -->
-  <section class="section" style="padding-top: 0;">
-    <div class="container">
-      <div class="section-header reveal">
-        <div>
-          <div class="section-label">Recognition</div>
-          <h2 class="section-title">수상 &amp; <span class="accent">인정</span></h2>
-        </div>
-      </div>
-
-      <div class="awards-grid">
-        <div class="award-card reveal">
-          <div class="award-card__year">2024</div>
-          <div class="award-card__title">Red Dot Design Award</div>
-          <div class="award-card__org">Red Dot · Best of the Best</div>
-        </div>
-        <div class="award-card reveal reveal--d1">
-          <div class="award-card__year">2023</div>
-          <div class="award-card__title">UX Design Excellence</div>
-          <div class="award-card__org">Korea UX Design Awards · Gold</div>
-        </div>
-        <div class="award-card reveal reveal--d2">
-          <div class="award-card__year">2022</div>
-          <div class="award-card__title">Behance Featured</div>
-          <div class="award-card__org">Adobe Behance · Featured Creator</div>
-        </div>
-        <div class="award-card reveal reveal--d3">
-          <div class="award-card__year">2022</div>
-          <div class="award-card__title">IF Design Award</div>
-          <div class="award-card__org">iF International Forum · Winner</div>
-        </div>
-        <div class="award-card reveal reveal--d1">
-          <div class="award-card__year">2021</div>
-          <div class="award-card__title">Awwwards SOTD</div>
-          <div class="award-card__org">Awwwards · Site of the Day</div>
-        </div>
-        <div class="award-card reveal reveal--d2">
-          <div class="award-card__year">2020</div>
-          <div class="award-card__title">Dribbble Top Designer</div>
-          <div class="award-card__org">Dribbble · Top Shot of the Month</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================
-       CTA
-  ================================================ -->
-  <div class="container">
-    <div class="cta-band reveal">
-      <div class="cta-band__glow"></div>
-      <h2>같이 <span class="accent">만들어요</span></h2>
-      <p>여러분의 아이디어를 현실로 구현하는 데 함께하고 싶습니다.</p>
-      <a href="contact.html" class="btn btn--accent">
-        Contact Me
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
-      </a>
-    </div>
-  </div>
-
-  <!-- ================================================
-       FOOTER
-  ================================================ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <div class="footer__logo">HY<span>.</span></div>
-          <div class="footer__tagline">Visual Designer based in Seoul</div>
-        </div>
-        <nav class="footer__links">
-          <a href="works.html">Works</a>
-          <a href="about.html">About</a>
-          <a href="contact.html">Contact</a>
-        </nav>
-        <div class="footer__social">
-          <a href="https://www.instagram.com/arkly__/" title="Instagram" target="_blank" rel="noopener noreferrer">Ig</a>
-          <a href="https://www.linkedin.com/in/hayeon-lee-62375125b" title="LinkedIn" target="_blank" rel="noopener noreferrer">Li</a>
-          <a href="https://dribbble.com/jisoolee" title="Dribbble" target="_blank" rel="noopener noreferrer">Dr</a>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <span class="footer__copy">© 2026 Hayeon Lee. All rights reserved.</span>
-        <a href="mailto:arkly.onoff@gmail.com" class="footer__email">arkly.onoff@gmail.com</a>
-      </div>
+    </section>
+  </main>
+  <footer class="hfoot">
+    <div class="wrap">
+      <span>© 2026 Hayeon Lee · Product Designer based in Seoul</span>
+      <div class="hfoot__links"><a href="mailto:arkly.onoff@gmail.com">arkly.onoff@gmail.com</a><a href="https://www.linkedin.com/in/hayeon-lee-62375125b" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/arkly__/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
     </div>
   </footer>
-
-  <script src="script.js"></script>
 </body>
 </html>

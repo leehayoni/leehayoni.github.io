@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ToolFit AI — Hayeon Lee</title>
+  <meta name="description" content="팀 구성·예산·용도를 입력받아 30초 안에 최적의 SaaS 스택을 처방하는 AI 서비스, ToolFit AI 프로덕트 디자인 케이스 스터디." />
+  <link rel="stylesheet" href="style.css?v=4" />
+</head>
+<body class="case-page">
+
+  <nav class="nav" id="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo">HY<span>.</span></a>
+      <div class="nav__menu">
+        <a href="works.html" class="nav__link">Works</a>
+        <a href="about.html" class="nav__link">About</a>
+        <a href="contact.html" class="nav__link">Contact</a>
+      </div>
+      <a href="contact.html" class="nav__cta">
+        Get in touch
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+      </a>
+      <button class="nav__hamburger" id="hamburger" aria-label="메뉴 열기">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <div class="nav__mobile-menu" id="mobileMenu">
+    <a href="index.html" class="nav__mobile-link">Home</a>
+    <a href="works.html" class="nav__mobile-link">Works</a>
+    <a href="about.html" class="nav__mobile-link">About</a>
+    <a href="contact.html" class="nav__mobile-link">Contact</a>
+  </div>
+
+  <!-- ================================================
+       PAGE HERO
+  ================================================ -->
+  <section class="page-hero">
+    <div class="container">
+      <div class="page-hero__num">Works / Case Study</div>
+      <div class="page-hero__flex">
+        <h1 class="page-hero__title">
+          TOOLFIT<br><span class="accent">AI</span>
+        </h1>
+        <p class="page-hero__desc">
+          팀 구성·예산·목적을 6문항으로 입력받아 30초 안에 최적의 SaaS·Cloud·LLM 스택을 처방하는 AI 추천 서비스. 한국 SMB의 디지털 전환 비용 낭비를 줄이기 위해 설계했습니다.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       META + OVERVIEW
+  ================================================ -->
+  <section class="section case-section">
+    <div class="container">
+
+      <div class="case-meta reveal">
+        <div class="case-meta__item">
+          <div class="case-meta__label">Year</div>
+          <div class="case-meta__value">2025 – 진행 중</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__label">Type</div>
+          <div class="case-meta__value">AI SaaS Service</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__label">Role</div>
+          <div class="case-meta__value">Product Design · Strategy</div>
+        </div>
+        <div class="case-meta__item">
+          <div class="case-meta__label">Target</div>
+          <div class="case-meta__value">5 – 80인 한국 SMB</div>
+        </div>
+      </div>
+
+      <div class="case-copy reveal reveal--d1">
+        <p>한국 중소기업은 Notion, Slack, Jira, AWS 같은 디지털 툴을 도입할 때 레퍼런스 부족으로 잘못된 스택을 선택하는 경우가 많습니다. 과도한 라이선스 비용, 사용하지 않는 기능, 팀과 맞지 않는 워크플로우가 반복됩니다.</p>
+        <p>ToolFit AI는 이 문제를 McKinsey 수준의 프레임워크로 해결합니다. 팀 규모·예산·주요 용도·성장 단계를 묻는 6문항 퀴즈를 완료하면, AI가 카테고리별 최적 툴과 도입 순서, 예상 비용 절감률을 즉시 처방합니다.</p>
+        <p>단순 추천을 넘어 목적별 조합 비교(협업형 vs. 데이터형 vs. 마케팅형)와 카테고리 큐레이션(협업·커뮤니케이션·개발·데이터·마케팅·AI)을 통해 팀이 직접 비교하고 결정할 수 있는 구조를 설계했습니다.</p>
+      </div>
+
+      <!-- Hero Visual: Quiz → AI → Result -->
+      <div class="toolfit-hero-visual reveal reveal--d2">
+        <!-- Quiz Panel -->
+        <div class="toolfit-quiz-panel">
+          <div class="toolfit-quiz-panel__label">Step 2 / 6 — 퀴즈</div>
+          <div>
+            <div class="toolfit-quiz-panel__question">팀의 주요 협업 방식은?</div>
+            <div class="toolfit-quiz-panel__opts">
+              <span class="toolfit-quiz-panel__opt">원격 비동기</span>
+              <span class="toolfit-quiz-panel__opt is-sel">하이브리드</span>
+              <span class="toolfit-quiz-panel__opt">오피스 중심</span>
+            </div>
+          </div>
+          <div>
+            <div class="toolfit-quiz-panel__question">월 툴 예산은?</div>
+            <div class="toolfit-quiz-panel__opts">
+              <span class="toolfit-quiz-panel__opt">~30만원</span>
+              <span class="toolfit-quiz-panel__opt is-sel">30~100만원</span>
+              <span class="toolfit-quiz-panel__opt">100만원+</span>
+            </div>
+          </div>
+          <span class="toolfit-quiz-panel__btn">AI 처방 받기 →</span>
+        </div>
+
+        <div class="toolfit-divider"></div>
+
+        <!-- Result Panel -->
+        <div class="toolfit-result-panel">
+          <div class="toolfit-result-panel__label">AI 추천 스택 — 협업형</div>
+          <div class="toolfit-result-panel__stack">
+            <div class="toolfit-result-tool">
+              <span class="toolfit-result-tool__icon" style="color:#38BDF8;">N</span>
+              <div class="toolfit-result-tool__info">
+                <div class="toolfit-result-tool__name">Notion</div>
+                <div class="toolfit-result-tool__desc">문서·위키·프로젝트 허브</div>
+              </div>
+              <span class="toolfit-result-tool__score">98%</span>
+            </div>
+            <div class="toolfit-result-tool">
+              <span class="toolfit-result-tool__icon" style="color:#34D399;">S</span>
+              <div class="toolfit-result-tool__info">
+                <div class="toolfit-result-tool__name">Slack</div>
+                <div class="toolfit-result-tool__desc">팀 커뮤니케이션</div>
+              </div>
+              <span class="toolfit-result-tool__score">94%</span>
+            </div>
+            <div class="toolfit-result-tool">
+              <span class="toolfit-result-tool__icon" style="color:#F472B6;">L</span>
+              <div class="toolfit-result-tool__info">
+                <div class="toolfit-result-tool__name">Linear</div>
+                <div class="toolfit-result-tool__desc">이슈 트래킹·스프린트</div>
+              </div>
+              <span class="toolfit-result-tool__score">91%</span>
+            </div>
+          </div>
+          <div class="toolfit-result-panel__savings">예상 비용 절감 30%+ / 월</div>
+        </div>
+      </div>
+
+      <!-- Stats -->
+      <div class="toolfit-stats reveal reveal--d3">
+        <div class="toolfit-stat">
+          <div class="toolfit-stat__num">30초</div>
+          <div class="toolfit-stat__label">스택 처방 소요 시간</div>
+        </div>
+        <div class="toolfit-stat">
+          <div class="toolfit-stat__num">4개</div>
+          <div class="toolfit-stat__label">조합 비교 카테고리</div>
+        </div>
+        <div class="toolfit-stat">
+          <div class="toolfit-stat__num">30%+</div>
+          <div class="toolfit-stat__label">예상 비용 절감률</div>
+        </div>
+        <div class="toolfit-stat">
+          <div class="toolfit-stat__num">Free</div>
+          <div class="toolfit-stat__label">기본 플랜 (개발 중)</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ================================================
+       FEATURES
+  ================================================ -->
+  <section class="section case-showcase-section">
+    <div class="container">
+      <div class="section-header reveal">
+        <div>
+          <div class="section-label">Core Features</div>
+          <h2 class="section-title">핵심 <span class="accent">기능</span></h2>
+        </div>
+        <p class="case-dashboard__caption">단순 추천을 넘어 팀이 직접 비교하고 결정할 수 있는 구조를 설계했습니다.</p>
+      </div>
+
+      <div class="case-project-grid reveal reveal--d1">
+        <article class="case-project-card">
+          <p class="case-project-card__label">Quiz Engine</p>
+          <h3 class="case-project-card__title">6문항 퀴즈</h3>
+          <p class="case-project-card__desc">팀 규모·협업 방식·예산·주요 용도·성장 단계·현재 사용 툴을 묻는 6문항으로 정확한 컨텍스트를 수집합니다. 답변에 따라 분기되는 어댑티브 플로우로 불필요한 질문을 제거했습니다.</p>
+          <span class="case-project-card__status">설계 완료</span>
+        </article>
+        <article class="case-project-card">
+          <p class="case-project-card__label">Dual Recommendation</p>
+          <h3 class="case-project-card__title">목적별 조합 비교</h3>
+          <p class="case-project-card__desc">협업형·데이터형·마케팅형·개발형 등 용도별 최적 스택을 동시에 제시합니다. 각 조합의 월 예상 비용, 학습 난이도, 도입 순서를 나란히 비교할 수 있어 팀이 직접 결정을 내릴 수 있습니다.</p>
+          <span class="case-project-card__status">프로토타입 완성</span>
+        </article>
+        <article class="case-project-card">
+          <p class="case-project-card__label">Category Curation</p>
+          <h3 class="case-project-card__title">카테고리 큐레이션</h3>
+          <p class="case-project-card__desc">협업·커뮤니케이션·개발·데이터·마케팅·AI 6개 카테고리별로 대안 툴을 탐색할 수 있습니다. McKinsey 프레임워크 기반으로 각 툴의 적합 팀 규모와 대체 비용을 함께 표시합니다.</p>
+          <span class="case-project-card__status">개발 중</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================================================
+       CTA
+  ================================================ -->
+  <div class="container">
+    <div class="cta-band reveal">
+      <div class="cta-band__glow"></div>
+      <h2>다른 프로젝트도<br><span class="accent">살펴보세요</span></h2>
+      <p>Works 페이지에서 더 많은 케이스를 확인할 수 있습니다.</p>
+      <a href="works.html" class="btn btn--accent">
+        Back to Works
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <!-- ================================================
+       FOOTER
+  ================================================ -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__top">
+        <div class="footer__brand">
+          <div class="footer__logo">HY<span>.</span></div>
+          <div class="footer__tagline">Product Designer based in Seoul</div>
+        </div>
+        <nav class="footer__links">
+          <a href="works.html">Works</a>
+          <a href="about.html">About</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+        <div class="footer__social">
+          <a href="https://www.instagram.com/arkly__/" title="Instagram" target="_blank" rel="noopener noreferrer">Ig</a>
+          <a href="https://www.linkedin.com/in/hayeon-lee-62375125b" title="LinkedIn" target="_blank" rel="noopener noreferrer">Li</a>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span class="footer__copy">© 2026 Hayeon Lee. All rights reserved.</span>
+        <a href="mailto:arkly.onoff@gmail.com" class="footer__email">arkly.onoff@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

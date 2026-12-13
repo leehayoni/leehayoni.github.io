@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>마이붕 — 자동세차 구독 앱 — Hayeon Lee</title>
+  <meta name="description" content="가입부터 구독, 세차 이용, 리텐션까지 한 흐름으로 설계한 모바일 UX 프로토타입" />
+  <link rel="stylesheet" href="home.css?v=8" />
+  <link rel="stylesheet" href="case.css?v=2" />
+  <link rel="stylesheet" href="replay.css?v=2" />
+</head>
+<body>
+  <header class="hnav">
+    <div class="wrap">
+      <nav class="hnav__l"><a href="index.html" class="is-home"><span class="key">H</span><span class="lbl">Home</span></a><a href="works.html" class="is-on "><span class="key">W</span><span class="lbl">Work</span></a><a href="works.html#games" class=""><span class="key">P</span><span class="lbl">Play</span></a><a href="about.html" class=""><span class="key">A</span><span class="lbl">About</span></a></nav>
+      <div class="hnav__r">
+        <a href="mailto:arkly.onoff@gmail.com" class="hide-m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Contact</a>
+        <a href="contact.html" class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg>Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="cs">
+      <aside class="cs__aside">
+        <div class="cs__toc">
+          <a href="works.html" class="cs__back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
+          <div class="cs__mode"><button class="on" data-mode="full">Full</button><button data-mode="tldr">TL;DR</button></div>
+          <nav class="cs__nav"><a href="#overview" data-id="overview" data-tldr>Overview</a><a href="#impact" data-id="impact" data-tldr>Impact</a><a href="#use-case" data-id="use-case">Use Case</a><a href="#research" data-id="research">Research</a><a href="#process" data-id="process">Process</a><a href="#key-features" data-id="key-features">Key Features</a><a href="#components" data-id="components">Components</a><a href="#ai-workflow" data-id="ai-workflow">AI Workflow</a><a href="#outcomes" data-id="outcomes" data-tldr>Outcomes</a></nav>
+        </div>
+      </aside>
+      <article class="cs__main">
+        <section class="sec" id="overview" data-tldr style="padding-top:0">
+          <h1 class="cs__title">마이붕 — 자동세차 구독 앱</h1>
+          <p class="cs__sub">가입부터 구독, 세차 이용, 리텐션까지 한 흐름으로 설계한 모바일 UX 프로토타입</p>
+          <p class="cs__ov">자동세차 구독은 결제보다 <u>현장에서의 첫 경험</u>이 다음 달 구독을 결정합니다. 가입 → 구독 → 세차 이용 → 리텐션 전체 고객 여정을 14개 화면으로 설계하고, 직접 눌러볼 수 있는 웹 프로토타입으로 만들었습니다. 특정 회사와 무관한 개인 컨셉 프로젝트이며, 매장·가격·수치는 예시입니다.</p>
+          <dl class="cs__meta"><div><dt>Role</dt><dd>Solo — UX/UI · Prototype</dd></div><div><dt>Years</dt><dd>2026.12</dd></div><div><dt>Scope</dt><dd>Customer Journey, Mobile UI, Prototype</dd></div></dl>
+          <div class="cs__chips"><span>4 min read</span><a href="myboong/" target="_blank" rel="noopener noreferrer">프로토타입 열기 ↗</a></div>
+          <div class="mbx" style="border-radius:20px;background:#F6F4FB;overflow:hidden"><iframe src="myboong/index.html?embed" title="마이붕 프로토타입" style="display:block;width:100%;height:900px;border:0" loading="lazy"></iframe></div><p class="rp__cap">직접 눌러보는 프로토타입 · 버튼을 눌러 가입부터 해지까지 따라가 보세요 · <a href="myboong/" target="_blank" rel="noopener" style="text-decoration:underline">전체 화면으로 열기 ↗</a></p>
+        </section>
+      <section class="sec sec--split " id="challenge" data-tldr><h2>Challenge</h2><div><p class="body">구독 서비스의 이탈은 결제 화면이 아니라 현장에서 시작됩니다. 공개된 자동세차 이용 후기를 보면 첫 방문자는 입장 직전에 오토홀드 해제·사이드미러·기어 N 같은 준비를 현장에서 처음 안내받고, 1회 이용과 구독 중 무엇이 이득인지 스스로 계산합니다.</p><p class="body">목표는 <u>첫 세차가 막힘없이 끝나고, 구독의 가치가 매달 눈에 보이는 흐름</u>을 만드는 것이었습니다.</p></div></section>
+      <section class="sec sec--split " id="impact" data-tldr><h2>Impact</h2><div><div class="stats"><div class="stat"><b>14</b><span>설계한 화면 — 가입 3 · 구독 3 · 이용 5 · 리텐션 3</span></div><div class="stat"><b>2</b><span>가입 입력 — 휴대폰 번호와 번호판</span></div><div class="stat"><b>월 3회</b><span>플랜·홈·기록에서 반복해 보여주는 본전선</span></div><div class="stat"><b>1회</b><span>해지 사유별로 한 번만 제안하는 대안</span></div></div></div></section>
+      <section class="sec sec--top" id="use-case"><h2 class="sec__h">누가 쓰는가</h2><p class="sec__d">같은 앱을 세 사람이 다른 순간에 씁니다.</p><div class="cards cards--3"><div class="card"><small>User Type 1</small><b>처음 구독하는 운전자</b><p>1회 이용과 구독 중 무엇이 이득인지, 매장에서 무엇을 해야 하는지 모르는 사람</p></div><div class="card"><small>User Type 2</small><b>오래 쓰는 구독자</b><p>지금 가도 대기가 없는지, 이번 달 본전을 뽑았는지가 궁금한 사람</p></div><div class="card"><small>User Type 3</small><b>현장 운영자</b><p>반복되는 입장 안내와 세차 품질 불만을 줄이고 싶은 매장 담당자</p></div></div></section>
+      <section class="sec sec--top" id="research"><h2 class="sec__h">현장에서 시작한 질문</h2><p class="sec__d">공개된 이용 후기와 서비스 구조에서 설계 질문을 뽑았습니다.</p><div class="cards"><div class="card"><small>Field</small><b>입장 직전의 막힘</b><p>첫 방문자는 오토홀드·사이드미러·기어 N 같은 준비를 현장에서 처음 알게 됩니다. → 입장 전 체크리스트</p></div><div class="card"><small>Price</small><b>스스로 하는 계산</b><p>1회 요금과 월 구독료를 비교해 본전을 계산합니다. → "월 3회면 이득"을 화면마다 같은 기준으로</p></div><div class="card"><small>Store</small><b>거리보다 대기</b><p>가까운 매장보다 지금 바로 들어갈 수 있는 매장이 중요합니다. → 대기 적은 순 정렬</p></div><div class="card"><small>Retain</small><b>해지는 이유가 있다</b><p>자주 안 쓰는지, 가까운 매장이 없는지에 따라 붙잡을 방법이 다릅니다. → 사유별 대안 1회</p></div></div></section>
+      <section class="sec sec--top" id="process"><h2 class="sec__h">Design Process</h2><ol class="steps"><li><i>01</i><div><b>고객 여정 정의</b><p>가입 → 구독 → 이용 → 리텐션 4단계와 단계별 핵심 질문("지금 가도 되나?", "본전 뽑았나?")을 먼저 정했습니다.</p></div></li><li><i>02</i><div><b>입력 최소화</b><p>가입 입력을 휴대폰 번호와 번호판 두 개로 줄이고, 번호판을 회원증처럼 가장 크게 보여줬습니다.</p></div></li><li><i>03</i><div><b>결제 조건 노출</b><p>다음 결제일·해지 조건·일시정지를 결제 버튼 바로 위에 두었습니다.</p></div></li><li><i>04</i><div><b>현장 흐름 설계</b><p>매장 선택 → 입장 전 체크 → 세차 진행 → 건조존 안내 → 평가 태그로 이어지는 흐름을 만들었습니다.</p></div></li><li><i>05</i><div><b>리텐션 설계</b><p>절약액 기록과 사유별 해지 대안을 넣고, 해지 버튼은 숨기지 않았습니다.</p></div></li></ol></section>
+      <section class="sec sec--top" id="key-features"><h2 class="sec__h">Key Features</h2><div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:28px"><figure style="width:210px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/myboong/car.webp" alt="번호판 = 회원증 — 입구 카메라가 번호로 구독 확인" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">번호판 = 회원증 — 입구 카메라가 번호로 구독 확인</figcaption></figure><figure style="width:210px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/myboong/plan.webp" alt="1회 가격 옆에 두고 본전선 표시" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">1회 가격 옆에 두고 본전선 표시</figcaption></figure><figure style="width:210px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/myboong/home.webp" alt="구독 상태 · 대기 · 날씨 추천을 한 화면에" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">구독 상태 · 대기 · 날씨 추천을 한 화면에</figcaption></figure><figure style="width:210px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/myboong/ready.webp" alt="처음 막히는 4가지를 입장 전에 체크" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">처음 막히는 4가지를 입장 전에 체크</figcaption></figure></div></section>
+      <section class="sec sec--top" id="components"><h2 class="sec__h">Components &amp; Tokens</h2><p class="sec__d">HAYLAB 브랜드 가이드(White 45 · Deep Ink 30 · Electric Violet 20 · Lime 5, 그라데이션 없음)를 그대로 적용했습니다.</p><div class="cards cards--3"><div class="card"><b>Plate</b><p>차량 번호를 실제 번호판처럼 — 36 / 64px 두 크기</p></div><div class="card"><b>Plan Option</b><p>라디오 + 가격 + 혜택 목록, 선택 시 Violet 2 배경</p></div><div class="card"><b>Checklist</b><p>44px 이상 터치 영역, 체크 시 Violet 채움</p></div><div class="card"><b>Store Row</b><p>매장명 · 거리 · 대기 차량 수를 오른쪽 숫자로</p></div><div class="card"><b>Wash Progress</b><p>남은 시간 링 + 5단계 진행, 현재 단계만 Lime</p></div><div class="card"><b>Motion</b><p>160 · 280 · 520ms, ease-out 기본 / emph는 완료 순간 한 곳</p></div></div><div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:28px"><figure style="width:200px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/myboong/washing.webp" alt="세차 진행" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">세차 진행</figcaption></figure><figure style="width:200px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/myboong/rate.webp" alt="완료 · 평가 태그" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">완료 · 평가 태그</figcaption></figure><figure style="width:200px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/myboong/history.webp" alt="절약액 · 본전선" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">절약액 · 본전선</figcaption></figure><figure style="width:200px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/myboong/cancel.webp" alt="해지 사유별 대안" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">해지 사유별 대안</figcaption></figure></div></section>
+      <section class="sec sec--split " id="ai-workflow"><h2>AI Workflow</h2><div><p class="body">고객 여정과 화면 목록을 먼저 정한 뒤, Claude와 함께 HTML·JS 프로토타입으로 바로 구현했습니다.</p><p class="body">디자인 값은 HAYLAB의 모션 토큰과 색 비율을 그대로 가져와 <u>새 숫자를 만들지 않는 규칙</u>으로 작업했고, 화면마다 "왜 이 화면인가"를 프로토타입 옆에 함께 적었습니다.</p></div></section>
+      <section class="sec sec--split " id="outcomes" data-tldr><h2>Outcomes</h2><div><p class="body">아직 사용자 검증 전인 컨셉입니다.</p><p class="body">다음 단계는 <u>첫 방문 흐름 5인 사용성 테스트</u>(체크리스트가 입장 지연을 줄이는지)와 해지 대안 제시 여부에 따른 유지율 비교입니다.</p></div></section>
+        <div class="cs__next">
+          <a href="works.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All Works</a>
+          <a href="haylab.html" style="text-align:right"><span><small>Next</small>HAYLAB — 모션 디자인 시스템</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="hfoot">
+    <div class="wrap">
+      <span>© 2026 Hayeon Lee · Product Designer based in Seoul</span>
+      <div class="hfoot__links"><a href="mailto:arkly.onoff@gmail.com">arkly.onoff@gmail.com</a><a href="https://www.linkedin.com/in/hayeon-lee-62375125b" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/arkly__/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+    </div>
+  </footer>
+  <script src="replay.js?v=2"></script>
+  <script>
+    (function(){
+      var links=[].slice.call(document.querySelectorAll('.cs__nav a')),secs=links.map(function(a){return document.getElementById(a.dataset.id)});
+      function spy(){var y=window.scrollY+window.innerHeight*0.3,cur=links[0];secs.forEach(function(s,i){if(s&&s.offsetParent!==null&&s.offsetTop<=y)cur=links[i]});links.forEach(function(a){a.classList.toggle('on',a===cur)})}
+      window.addEventListener('scroll',spy,{passive:true});spy();
+      [].slice.call(document.querySelectorAll('.cs__mode button')).forEach(function(b){b.addEventListener('click',function(){
+        var t=b.dataset.mode==='tldr';document.body.classList.toggle('tldr',t);
+        document.querySelectorAll('.cs__mode button').forEach(function(x){x.classList.toggle('on',x===b)});
+        links.forEach(function(a){a.classList.toggle('is-hidden',t&&!a.hasAttribute('data-tldr'))});spy();
+      })});
+    })();
+  </script>
+</body>
+</html>

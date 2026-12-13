@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<script>if(/[?&]embed/.test(location.search))document.documentElement.classList.add("embed")</script>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>마이붕 — 자동세차 구독 앱 UX 프로토타입</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* HAYLAB brand v2.0 · Kinetic — White 45 / Deep Ink 30 / Electric Violet 20 / Lime 5. No gradients. */
+:root{
+  --bg:#FFFFFF;--panel:#FFFFFF;--line:#DCDAE5;--ink:#171526;--mute:#4A475C;--sub:#7A778C;--sk:#EEECF3;
+  --p:#6E44FF;--p2:#F3F0FF;--lime:#C7F36B;--ok:#0E9F6E;--warn:#E5484D;
+  --stage:#F6F4FB;
+  --r-sm:10px;--r-md:14px;--r-lg:20px;--r-xl:28px;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:20px;--s6:24px;--s8:32px;
+  --dur-fast:160ms;--dur-base:280ms;--dur-slow:520ms;
+  --ease-out:cubic-bezier(.2,.8,.2,1);--ease-emph:cubic-bezier(.3,1.35,.4,1);
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html,body{height:100%}
+body{background:var(--stage);color:var(--ink);font:15px/1.5 Inter,"Noto Sans KR",system-ui,sans-serif;word-break:keep-all;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--p);outline-offset:2px}
+.disp{font-family:"Space Grotesk","Noto Sans KR",sans-serif;letter-spacing:-.01em}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+
+/* ---------- page layout ---------- */
+.wrap{display:grid;grid-template-columns:minmax(260px,320px) auto;gap:56px;justify-content:center;align-items:start;padding:40px 24px 56px;min-height:100%}
+.guide{position:sticky;top:40px}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.brand svg{width:28px;height:28px}
+.brand b{font:700 20px "Space Grotesk","Noto Sans KR",sans-serif}
+.brand span{font-size:12px;color:var(--sub);border:1px solid var(--line);border-radius:999px;padding:2px 8px;background:#fff}
+.guide h1{font:700 26px/1.25 "Space Grotesk","Noto Sans KR",sans-serif;margin-bottom:8px}
+.guide p.lead{color:var(--mute);font-size:14px;margin-bottom:22px}
+.stage{margin-bottom:16px}
+.stage h4{font-size:11px;font-weight:700;letter-spacing:.12em;color:var(--p);margin-bottom:6px;display:flex;align-items:center;gap:8px}
+.stage h4 i{width:7px;height:7px;border-radius:50%;background:var(--p)}
+.stage button{display:flex;width:100%;text-align:left;gap:10px;padding:7px 10px;border-radius:10px;font-size:13.5px;color:var(--mute);transition:background var(--dur-fast) var(--ease-out)}
+.stage button:hover{background:#fff}
+.stage button.on{background:#fff;color:var(--ink);font-weight:700;box-shadow:0 0 0 1px var(--line)}
+.stage button u{text-decoration:none;font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--sub);width:20px;padding-top:2px}
+.note{font-size:12px;color:var(--sub);margin-top:18px;line-height:1.6;border-top:1px solid var(--line);padding-top:14px}
+.why{margin-top:14px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.why b{display:block;font-size:12px;color:var(--p);letter-spacing:.08em;margin-bottom:4px}
+.why p{font-size:13px;color:var(--mute);line-height:1.6}
+
+/* ---------- device ---------- */
+.device{width:390px;height:844px;border-radius:48px;background:var(--ink);padding:10px;box-shadow:0 40px 80px -40px rgba(40,20,110,.45)}
+.screen{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden;background:var(--bg)}
+.status{position:absolute;inset:0 0 auto 0;height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 26px 0 30px;font:600 14px Inter;z-index:5}
+.status .isl{position:absolute;left:50%;top:10px;width:110px;height:30px;border-radius:20px;background:var(--ink);transform:translateX(-50%)}
+.view{position:absolute;inset:44px 0 0 0;display:flex;flex-direction:column}
+.view.enter{animation:in var(--dur-base) var(--ease-out)}
+.view.back{animation:inb var(--dur-base) var(--ease-out)}
+@keyframes in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes inb{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.body{flex:1;overflow-y:auto;padding:8px 20px 24px;scrollbar-width:none}
+.body::-webkit-scrollbar{display:none}
+.top{height:52px;display:flex;align-items:center;gap:8px;padding:0 12px}
+.top .t{font-weight:700;font-size:16px;flex:1;text-align:center;margin-right:40px}
+.ic{width:40px;height:40px;display:grid;place-items:center;border-radius:12px}
+.ic:hover{background:var(--sk)}
+.ic svg{width:22px;height:22px}
+.foot{padding:12px 20px 30px;background:var(--bg)}
+.tab{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);padding:8px 8px 26px;background:var(--bg)}
+.tab button{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:var(--sub);padding:4px 0}
+.tab button svg{width:22px;height:22px}
+.tab button.on{color:var(--ink);font-weight:700}
+.tab button.on svg{color:var(--p)}
+
+/* ---------- components ---------- */
+.h1{font:700 26px/1.3 "Space Grotesk","Noto Sans KR",sans-serif;margin:12px 0 8px}
+.h2{font-weight:800;font-size:20px;line-height:1.35;margin:8px 0 6px}
+.h3{font-weight:700;font-size:16px}
+.desc{color:var(--mute);font-size:14.5px}
+.cap{font-size:12.5px;color:var(--sub)}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:54px;border-radius:var(--r-md);font-weight:700;font-size:16px;background:var(--p);color:#fff;transition:transform var(--dur-fast) var(--ease-out),opacity var(--dur-fast)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.35;pointer-events:none}
+.btn.ghost{background:var(--panel);color:var(--ink);border:1px solid var(--line)}
+.btn.ink{background:var(--ink)}
+.btn.sm{height:40px;font-size:14px;border-radius:12px;width:auto;padding:0 16px}
+.link{color:var(--p);font-weight:700;font-size:14px}
+.field{margin-top:16px}
+.field label{display:block;font-size:13px;color:var(--mute);margin-bottom:6px;font-weight:500}
+.inp{display:flex;align-items:center;gap:8px;height:54px;border:1.5px solid var(--line);border-radius:var(--r-md);padding:0 16px;transition:border-color var(--dur-fast)}
+.inp:focus-within{border-color:var(--p)}
+.inp input{flex:1;border:0;outline:0;font:500 17px Inter,"Noto Sans KR",sans-serif;background:none;color:var(--ink)}
+.inp .tm{font:500 13px "IBM Plex Mono";color:var(--p)}
+.card{border:1px solid var(--line);border-radius:var(--r-lg);padding:var(--s5);background:var(--panel)}
+.card+.card{margin-top:12px}
+.row{display:flex;align-items:center;gap:12px}
+.sp{flex:1}
+.chip{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:999px;font-size:12.5px;font-weight:700;background:var(--sk);color:var(--mute)}
+.chip.p{background:var(--p2);color:var(--p)}
+.chip.lime{background:var(--lime);color:var(--ink)}
+.chip.ok{background:#E3F5EE;color:var(--ok)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 1px rgba(23,21,38,.25)}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:4px;padding:4px;border-radius:14px;background:var(--sk)}
+.seg button{height:40px;border-radius:10px;font-weight:600;font-size:14px;color:var(--mute);transition:background var(--dur-fast),color var(--dur-fast)}
+.seg button.on{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(23,21,38,.12)}
+.opt{display:block;width:100%;text-align:left;border:1.5px solid var(--line);border-radius:var(--r-lg);padding:18px;transition:border-color var(--dur-fast),background var(--dur-fast)}
+.opt+.opt{margin-top:10px}
+.opt.on{border-color:var(--p);background:var(--p2)}
+.opt .row{align-items:flex-start}
+.radio{width:22px;height:22px;border-radius:50%;border:2px solid var(--line);flex:none;margin-top:2px;display:grid;place-items:center}
+.opt.on .radio{border-color:var(--p)}
+.opt.on .radio::after{content:"";width:10px;height:10px;border-radius:50%;background:var(--p)}
+.price{font:700 22px "Space Grotesk",sans-serif}
+.price small{font:500 13px Inter,"Noto Sans KR";color:var(--sub)}
+.list li{list-style:none;display:flex;gap:8px;font-size:13.5px;color:var(--mute);margin-top:6px}
+.list li::before{content:"";width:16px;height:16px;flex:none;margin-top:2px;border-radius:50%;background:var(--p2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4.5 8.2l2.2 2.2 4.8-4.8' fill='none' stroke='%236E44FF' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.plate{display:inline-flex;align-items:center;height:36px;padding:0 12px;border:2px solid var(--ink);border-radius:8px;font:700 17px "Noto Sans KR";letter-spacing:.02em;background:#fff}
+.plate.lg{height:64px;font-size:30px;padding:0 20px;border-width:3px;border-radius:12px}
+.divider{height:1px;background:var(--line);margin:16px 0}
+.kv{display:flex;justify-content:space-between;font-size:14px;padding:6px 0}
+.kv span{color:var(--mute)}
+.kv b{font-weight:700}
+.bar{height:8px;border-radius:999px;background:var(--sk);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:999px;background:var(--p);transition:width var(--dur-slow) var(--ease-out)}
+.toast{position:absolute;left:16px;right:16px;bottom:110px;background:var(--ink);color:#fff;border-radius:14px;padding:14px 16px;font-size:14px;display:flex;gap:10px;align-items:center;animation:pop var(--dur-base) var(--ease-emph);z-index:20}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.96)}to{opacity:1;transform:none}}
+.sheet-bg{position:absolute;inset:0;background:rgba(23,21,38,.45);z-index:30;animation:fade var(--dur-base) var(--ease-out)}
+.sheet{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:28px 28px 0 0;padding:10px 20px 34px;z-index:31;animation:up var(--dur-base) var(--ease-out)}
+.sheet::before{content:"";display:block;width:40px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 14px}
+@keyframes fade{from{opacity:0}}
+@keyframes up{from{transform:translateY(100%)}}
+.store{display:flex;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.store:last-child{border-bottom:0}
+.wait{font:700 18px "Space Grotesk";min-width:44px;text-align:right}
+.map{height:170px;border-radius:var(--r-lg);background:var(--sk);position:relative;overflow:hidden}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.pin{position:absolute;width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--p);display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(40,20,110,.6)}
+.pin b{transform:rotate(45deg);color:#fff;font-size:11px;font-weight:800}
+.pin.dim{background:#fff;border:2px solid var(--p)}
+.pin.dim b{color:var(--p)}
+.me{position:absolute;width:16px;height:16px;border-radius:50%;background:var(--ink);border:3px solid #fff;box-shadow:0 0 0 6px rgba(23,21,38,.12)}
+.steps{display:flex;flex-direction:column;gap:0;margin-top:8px}
+.step{display:flex;gap:14px;align-items:flex-start;padding:10px 0;position:relative}
+.step .n{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;font:700 12px "IBM Plex Mono";background:var(--sk);color:var(--sub);transition:all var(--dur-base) var(--ease-out);z-index:1}
+.step.done .n{background:var(--p);color:#fff}
+.step.cur .n{background:var(--lime);color:var(--ink);box-shadow:0 0 0 6px rgba(199,243,107,.35)}
+.step:not(:last-child)::before{content:"";position:absolute;left:13.5px;top:38px;bottom:-10px;width:1px;background:var(--line)}
+.step .tx b{display:block;font-size:15px}
+.step .tx span{font-size:13px;color:var(--sub)}
+.check{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:14px 16px;border:1.5px solid var(--line);border-radius:var(--r-md);margin-top:8px;transition:all var(--dur-fast) var(--ease-out)}
+.check .bx{width:24px;height:24px;border-radius:7px;border:2px solid var(--line);flex:none;display:grid;place-items:center;transition:all var(--dur-fast)}
+.check.on{border-color:var(--p);background:var(--p2)}
+.check.on .bx{background:var(--p);border-color:var(--p)}
+.check.on .bx::after{content:"";width:10px;height:6px;border:2.4px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.ring{width:200px;height:200px;margin:12px auto;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.ring .c b{font:700 44px "Space Grotesk";display:block;line-height:1}
+.stars{display:flex;gap:8px;justify-content:center;margin:14px 0}
+.stars button{width:44px;height:44px;display:grid;place-items:center}
+.stars svg{width:36px;height:36px;color:var(--line);transition:color var(--dur-fast),transform var(--dur-fast) var(--ease-emph)}
+.stars button.on svg{color:var(--p);transform:scale(1.08)}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tags button{height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--line);font-size:13.5px;font-weight:600;color:var(--mute)}
+.tags button.on{border-color:var(--p);color:var(--p);background:var(--p2)}
+.hero-sub{background:var(--ink);color:#fff;border-radius:var(--r-xl);padding:22px}
+.hero-sub .cap{color:#B4B1C4}
+.hero-sub .big{font:700 34px "Space Grotesk";line-height:1}
+.chart{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:14px}
+.chart div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:var(--sub)}
+.chart div i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:var(--sk)}
+.chart div.on i{background:var(--p)}
+.splash{position:absolute;inset:0;background:var(--p);color:#fff;display:flex;flex-direction:column;padding:120px 28px 40px}
+.splash .h1{font-size:34px;color:#fff}
+.splash .btn{background:#fff;color:var(--ink)}
+.bars3{display:flex;gap:6px;align-items:flex-end;height:52px;margin-bottom:28px}
+.bars3 i{width:16px;border-radius:5px;background:#fff;animation:kin 1.6s var(--ease-emph) infinite alternate}
+.bars3 i:nth-child(1){height:34px}.bars3 i:nth-child(2){height:52px;background:var(--lime);animation-delay:.15s}.bars3 i:nth-child(3){height:24px;animation-delay:.3s}
+@keyframes kin{to{transform:translateY(-8px)}}
+.otp{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.otp span{height:54px;border:1.5px solid var(--line);border-radius:12px;display:grid;place-items:center;font:700 22px "Space Grotesk"}
+.otp span.f{border-color:var(--p)}
+.save{font:700 15px Inter;color:var(--ok)}
+.banner{display:flex;gap:12px;align-items:center;background:var(--p2);border-radius:var(--r-lg);padding:14px 16px}
+.banner .ico{width:40px;height:40px;border-radius:12px;background:#fff;display:grid;place-items:center;flex:none}
+.empty-ill{height:140px;border-radius:var(--r-lg);background:var(--sk);display:grid;place-items:center;margin:10px 0 6px}
+.embed body{background:transparent}.embed .guide{display:none}.embed .wrap{display:flex;justify-content:center;padding:16px 0;min-height:0}
+@media (max-width:860px){.wrap{grid-template-columns:1fr;justify-items:center;gap:24px}.guide{position:static;max-width:390px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <aside class="guide">
+    <div class="brand">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="10" width="6" height="14" rx="2" fill="#6E44FF"/><rect x="11" y="4" width="6" height="20" rx="2" fill="#171526"/><rect x="19" y="13" width="6" height="11" rx="2" fill="#C7F36B" stroke="#171526" stroke-width="1"/></svg>
+      <b>마이붕</b><span>UX Prototype · Concept</span>
+    </div>
+    <h1>가입부터 리텐션까지,<br>자동세차 구독의 전체 여정</h1>
+    <p class="lead">화면 안의 버튼을 눌러 흐름을 따라가거나, 아래 목록에서 원하는 화면으로 바로 이동하세요.</p>
+    <nav id="nav"></nav>
+    <div class="why" id="why"></div>
+    <p class="note">개인 컨셉 프로젝트입니다. 특정 회사와 무관하며, 매장·가격·수치는 모두 프로토타입용 예시입니다. 디자인 톤은 HAYLAB 브랜드 가이드(White · Deep Ink · Electric Violet · Lime, 그라데이션 없음)를 따릅니다.</p>
+  </aside>
+  <div class="device"><div class="screen" id="screen">
+    <div class="status"><span>9:41</span><i class="isl"></i><span class="mono" style="font-size:12px">5G ▮▮▮</span></div>
+    <div id="root"></div>
+  </div></div>
+</div>
+
+<script>
+const I={
+ back:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>',
+ x:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ home:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 10.5L12 4l8 6.5V20H4z"/><path d="M10 20v-5h4v5"/></svg>',
+ map:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s-6-5.6-6-11a6 6 0 1112 0c0 5.4-6 11-6 11z"/><circle cx="12" cy="10" r="2.2"/></svg>',
+ chart:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-7"/></svg>',
+ user:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20c1.3-3.6 4.2-5.2 7.5-5.2s6.2 1.6 7.5 5.2" stroke-linecap="round"/></svg>',
+ car:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 16v-4l2-5h12l2 5v4z"/><circle cx="8" cy="16.5" r="1.6"/><circle cx="16" cy="16.5" r="1.6"/><path d="M4 12h16"/></svg>',
+ rain:'<svg viewBox="0 0 24 24" fill="none" stroke="#6E44FF" stroke-width="1.8" stroke-linecap="round"><path d="M7 15a4 4 0 01-.5-8 5 5 0 019.6 1.2A3.5 3.5 0 0117 15z"/><path d="M9 18l-1 2M13 18l-1 2M17 18l-1 2"/></svg>',
+ bell:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0112 0v5l1.5 2h-15z"/><path d="M10 20a2 2 0 004 0"/></svg>',
+ star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L12 16.9 6.8 19.6l1-5.8L3.5 9.7l5.9-.8z"/></svg>',
+ pause:'<svg viewBox="0 0 24 24" fill="none" stroke="#6E44FF" stroke-width="2" stroke-linecap="round"><path d="M9 6v12M15 6v12"/></svg>',
+ check:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+};
+const S={phone:'',code:'',plate:'',size:'중형',plan:'allpass',store:0,checks:[0,0,0,0],stars:0,tags:[],reason:null,wash:0,paused:false};
+const STORES=[{n:'하남미사점',d:'1.2km',w:2,m:6,x:58,y:46},{n:'고덕점',d:'3.4km',w:0,m:0,x:30,y:28},{n:'문정점',d:'5.1km',w:5,m:15,x:74,y:72}];
+const PLANS={once:{n:'1회 이용',p:'15,000',u:'원 / 1회',d:'필요할 때만'},allpass:{n:'올패스',p:'39,900',u:'원 / 월',d:'횟수 제한 없는 자동세차',best:1},plus:{n:'올패스 플러스',p:'49,900',u:'원 / 월',d:'올패스 + 폼·왁스 코스'}};
+const NAV=[
+ ['가입 · ONBOARDING',[['intro','시작'],['phone','휴대폰 인증'],['car','차량 등록']]],
+ ['구독 · SUBSCRIBE',[['plan','플랜 선택'],['pay','결제'],['done','구독 완료']]],
+ ['이용 · WASH',[['home','홈'],['store','매장 선택'],['ready','입장 전 체크'],['washing','세차 진행'],['rate','세차 완료 · 평가']]],
+ ['리텐션 · RETAIN',[['history','이용 기록'],['manage','구독 관리'],['cancel','해지 → 일시정지 제안']]],
+];
+const WHY={
+ intro:'첫 화면은 한 문장 가치만. "매일 세차해도 월 정액"이 구독의 핵심 약속이라 그것만 말합니다.',
+ phone:'가입 입력은 휴대폰 번호 하나. 인증번호는 자동 채움을 가정하고, 이름·이메일은 첫 세차 뒤로 미뤘습니다.',
+ car:'번호판이 곧 회원증입니다. 매장 입구 카메라가 번호판으로 구독을 확인하므로 가입에서 가장 중요한 입력으로 크게 보여줍니다.',
+ plan:'1회 가격을 옆에 두어 "월 3회면 이득"을 계산하지 않아도 보이게 했습니다. 추천 플랜은 하나만 강조합니다.',
+ pay:'결제일·해지 조건을 결제 버튼 바로 위에 둡니다. 숨긴 조건은 결국 해지와 문의로 돌아옵니다.',
+ done:'완료 화면의 역할은 "다음 행동"을 알려주는 것. 매장에 가면 번호판으로 자동 입장된다는 것만 남깁니다.',
+ home:'홈의 질문은 "지금 가도 되나?" 하나. 구독 상태, 가까운 매장 대기, 날씨 기반 추천을 한 화면에 둡니다.',
+ store:'매장 선택 기준은 거리보다 대기 시간. 대기 0대인 매장을 먼저 보여주고 지도는 보조로 둡니다.',
+ ready:'첫 방문자가 가장 많이 막히는 지점(사이드미러, 기어 N, 오토홀드)을 입장 전에 체크하게 해 현장 운영자의 안내 부담을 줄입니다.',
+ washing:'세차 중에는 앱을 볼 수 없으니 단계와 남은 시간만 크게. 완료되면 건조존 안내로 이어집니다.',
+ rate:'평가는 별점 한 번, 문제는 태그로. 태그는 해당 매장 운영자 화면으로 바로 넘어가는 신호입니다.',
+ history:'리텐션의 근거는 "얼마나 아꼈나". 1회 결제 대비 절약액을 매달 보여줍니다.',
+ manage:'구독 관리는 숨기지 않습니다. 해지 버튼은 찾기 쉽게, 대신 대안을 함께 둡니다.',
+ cancel:'해지 사유를 먼저 묻고, 사유에 맞는 대안(일시정지·하위 플랜)을 한 번만 제안합니다. 그래도 해지하면 바로 처리합니다.',
+};
+let cur='intro',hist=[],timer=null;
+const $=s=>document.querySelector(s);
+function go(id,back){clearInterval(timer);if(!back&&cur!==id)hist.push(cur);cur=id;render(back)}
+function goBack(){const p=hist.pop();if(p)go(p,true)}
+function topbar(t,x){return `<div class="top"><button class="ic" aria-label="뒤로" onclick="goBack()">${x?I.x:I.back}</button><div class="t">${t||''}</div></div>`}
+function tabs(on){const t=[['home','홈',I.home],['store','매장',I.map],['history','기록',I.chart],['manage','내 정보',I.user]];return `<nav class="tab">${t.map(([id,l,ic])=>`<button class="${on===id?'on':''}" onclick="go('${id}')">${ic}${l}</button>`).join('')}</nav>`}
+function toast(m){const t=document.createElement('div');t.className='toast';t.innerHTML=`<span style="color:var(--lime)">${I.check.replace('<svg','<svg width="20" height="20"')}</span>${m}`;$('#screen').appendChild(t);setTimeout(()=>t.remove(),2200)}
+const fmtPhone=v=>v.replace(/\D/g,'').slice(0,11).replace(/^(\d{3})(\d{0,4})(\d{0,4}).*/,(m,a,b,c)=>[a,b,c].filter(Boolean).join('-'));
+
+const V={
+intro:()=>`<div class="splash"><div class="bars3"><i></i><i></i><i></i></div><div class="h1">매일 세차해도<br>한 달 한 번 결제</div><p style="opacity:.85;font-size:16px;margin-top:6px">번호판만 등록하면, 매장 입구에서 자동으로 입장해요.</p><div class="sp"></div><button class="btn" onclick="go('phone')">휴대폰 번호로 시작하기</button><p style="text-align:center;margin-top:14px;font-size:13px;opacity:.85">이미 계정이 있어요 · 로그인</p></div>`,
+phone:()=>`${topbar('')}<div class="body"><div class="h2">휴대폰 번호를<br>알려주세요</div><p class="desc">가입과 로그인에 같이 써요.</p>
+ <div class="field"><label>휴대폰 번호</label><div class="inp"><input id="ph" inputmode="numeric" placeholder="010-0000-0000" value="${S.phone}" oninput="this.value=fmtPhone(this.value);S.phone=this.value;$('#sendBtn').disabled=S.phone.length<12"></div></div>
+ ${S.code!==''?`<div class="field"><label>인증번호 6자리</label><div class="otp">${[...'482913'].map((d,i)=>`<span class="${i<S.code.length?'f':''}">${S.code[i]||''}</span>`).join('')}</div><p class="cap" style="margin-top:8px">문자로 받은 번호를 자동으로 채웠어요 · <span class="mono" style="color:var(--p)">02:51</span></p></div>`:''}
+ </div><div class="foot">${S.code===''?`<button class="btn" id="sendBtn" ${S.phone.length<12?'disabled':''} onclick="S.code='';fillCode()">인증번호 받기</button>`:`<button class="btn" ${S.code.length<6?'disabled':''} onclick="go('car')">확인</button>`}</div>`,
+car:()=>`${topbar('')}<div class="body"><div class="h2">세차할 차량의<br>번호판을 등록해요</div><p class="desc">매장 입구 카메라가 이 번호로 구독을 확인해요.</p>
+ <div class="field"><label>차량 번호</label><div class="inp" style="height:64px"><input style="font-size:22px;font-weight:700" placeholder="12가 3456" value="${S.plate}" oninput="S.plate=this.value;$('#cb').disabled=this.value.replace(/\\s/g,'').length<7"></div></div>
+ <div class="field"><label>차량 크기</label><div class="seg">${['경·소형','중형','대형·SUV'].map(s=>`<button class="${S.size===s?'on':''}" onclick="S.size='${s}';render()">${s}</button>`).join('')}</div><p class="cap" style="margin-top:8px">크기에 따라 세차 코스 시간이 달라져요. 요금은 같아요.</p></div>
+ <div class="banner" style="margin-top:20px"><div class="ico">${I.car}</div><div><b style="font-size:14px">차가 두 대라면?</b><p class="cap">구독 1개에 차량 1대가 연결돼요. 두 번째 차량은 가입 후 추가할 수 있어요.</p></div></div>
+ </div><div class="foot"><button class="btn" id="cb" ${S.plate.replace(/\s/g,'').length<7?'disabled':''} onclick="go('plan')">다음</button><button class="link" style="display:block;margin:12px auto 0" onclick="S.plate='123가 4567';render()">예시 번호 넣기</button></div>`,
+plan:()=>`${topbar('플랜 선택')}<div class="body"><div class="h2">어떻게 이용할까요?</div><p class="desc">한 달에 3번 이상 세차하면 올패스가 더 이득이에요.</p><div style="margin-top:16px">
+ ${Object.entries(PLANS).map(([k,v])=>`<button class="opt ${S.plan===k?'on':''}" onclick="S.plan='${k}';render()"><div class="row"><div class="radio"></div><div class="sp"><div class="row" style="gap:8px"><b style="font-size:16px">${v.n}</b>${v.best?'<span class="chip lime">추천</span>':''}</div><p class="cap">${v.d}</p></div><div class="price">${v.p}<small> ${v.u}</small></div></div>
+ ${k!=='once'&&S.plan===k?`<ul class="list" style="margin:12px 0 0 34px"><li>등록 차량 1대, 전국 매장 무제한</li><li>번호판 인식으로 자동 입장</li><li>언제든 일시정지 · 해지 가능</li>${k==='plus'?'<li>폼·왁스 코팅 코스 포함</li>':''}</ul>`:''}</button>`).join('')}
+ </div><div class="card" style="margin-top:14px;background:var(--stage);border:0"><div class="row"><span class="cap">1회 이용 15,000원 × 월 3회</span><div class="sp"></div><b>45,000원</b></div><div class="row" style="margin-top:4px"><span class="cap">올패스로 이용하면</span><div class="sp"></div><b class="save">5,100원 절약</b></div></div>
+ </div><div class="foot"><button class="btn" onclick="go('pay')">${PLANS[S.plan].n} 선택</button></div>`,
+pay:()=>{const p=PLANS[S.plan];const sub=S.plan!=='once';return `${topbar('결제')}<div class="body"><div class="card"><div class="row"><b>${p.n}</b><div class="sp"></div><span class="plate">${S.plate||'123가 4567'}</span></div><div class="divider"></div>
+ <div class="kv"><span>${sub?'월 구독료':'이용 요금'}</span><b>${p.p}원</b></div>${sub?`<div class="kv"><span>첫 달 할인</span><b style="color:var(--p)">-10,000원</b></div>`:''}<div class="divider"></div><div class="kv" style="font-size:16px"><span style="color:var(--ink);font-weight:700">오늘 결제</span><b class="disp" style="font-size:22px">${sub?(+p.p.replace(',','')-10000).toLocaleString():p.p}원</b></div></div>
+ <div class="field"><label>결제 수단</label><button class="opt on" style="padding:14px 16px"><div class="row"><div class="radio"></div><b style="flex:1">신용·체크카드</b><span class="cap mono">•••• 4417</span></div></button><button class="opt" style="padding:14px 16px"><div class="row"><div class="radio"></div><b style="flex:1">간편결제</b></div></button></div>
+ ${sub?`<div class="card" style="margin-top:16px;background:var(--p2);border:0"><b style="font-size:14px">꼭 알아두세요</b><ul class="list" style="margin-top:4px"><li>다음 결제일은 매월 ${new Date().getDate()}일, 3일 전에 알려드려요</li><li>해지해도 결제일까지는 계속 이용할 수 있어요</li><li>한 달 쉬고 싶으면 일시정지를 쓸 수 있어요</li></ul></div>`:''}
+ </div><div class="foot"><button class="btn" onclick="go('done')">${sub?(+p.p.replace(',','')-10000).toLocaleString():p.p}원 결제하기</button></div>`},
+done:()=>`<div class="body" style="display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:80px"><div style="width:88px;height:88px;border-radius:28px;background:var(--lime);display:grid;place-items:center;animation:pop var(--dur-slow) var(--ease-emph)">${I.check.replace('<svg','<svg width="44" height="44"')}</div>
+ <div class="h1" style="margin-top:24px">구독을 시작했어요</div><p class="desc">이제 매장 입구에서 이 번호판으로<br>자동 입장돼요.</p><div style="margin:28px 0"><span class="plate lg">${S.plate||'123가 4567'}</span></div>
+ <div class="card" style="width:100%;text-align:left"><div class="row"><span class="dot"></span><b style="font-size:14px">첫 세차 전에 알아두세요</b></div><p class="cap" style="margin-top:6px">입장 전 체크리스트(사이드미러·기어 N·오토홀드)를 앱에서 미리 확인할 수 있어요.</p></div></div>
+ <div class="foot"><button class="btn" onclick="hist=[];go('home')">가까운 매장 보기</button></div>`,
+home:()=>`<div class="body" style="padding-top:4px"><div class="row" style="height:48px"><b class="disp" style="font-size:20px">마이붕</b><div class="sp"></div><button class="ic" aria-label="알림">${I.bell}</button></div>
+ <div class="hero-sub"><div class="row"><span class="chip lime" style="height:24px">${S.paused?'일시정지 중':'올패스 이용 중'}</span><div class="sp"></div><span class="plate" style="height:28px;font-size:14px;color:var(--ink)">${S.plate||'123가 4567'}</span></div>
+  <p class="cap" style="margin-top:18px">이번 달 세차</p><div class="row" style="align-items:flex-end"><span class="big">${3+S.wash}회</span><div class="sp"></div><span style="font-size:13px;color:var(--lime);font-weight:700">1회 결제 대비 ${((3+S.wash)*15000-39900).toLocaleString()}원 절약</span></div>
+  <div class="bar" style="margin-top:14px;background:#353049"><i style="width:${Math.min(100,(3+S.wash)/6*100)}%;background:var(--lime)"></i></div><p class="cap" style="margin-top:6px">다음 결제 12월 ${new Date().getDate()}일</p></div>
+ <div class="banner" style="margin-top:12px"><div class="ico">${I.rain}</div><div class="sp"><b style="font-size:14px">내일 오후부터 비 소식</b><p class="cap">오늘 저녁보다 모레 오전 세차를 추천해요</p></div></div>
+ <div class="row" style="margin:22px 0 6px"><b class="h3">지금 바로 갈 수 있는 매장</b><div class="sp"></div><button class="link" onclick="go('store')">전체</button></div>
+ ${STORES.slice().sort((a,b)=>a.w-b.w).slice(0,2).map(s=>`<button class="store" onclick="S.store=${STORES.indexOf(s)};go('ready')"><div class="sp"><b>${s.n}</b><p class="cap">${s.d} · 24시간</p></div><div style="text-align:right"><div class="wait" style="color:${s.w?'var(--ink)':'var(--ok)'}">${s.w?s.w+'대':'0대'}</div><p class="cap">${s.w?'약 '+s.m+'분':'바로 입장'}</p></div></button>`).join('')}
+ </div><div class="foot" style="padding-bottom:12px"><button class="btn" onclick="go('store')">세차하러 가기</button></div>${tabs('home')}`,
+store:()=>`${topbar('매장 선택')}<div class="body"><div class="map"><svg viewBox="0 0 350 170"><path d="M0 120 Q120 90 180 110 T350 80" stroke="#fff" stroke-width="10" fill="none"/><path d="M90 0 L130 170" stroke="#fff" stroke-width="8"/><path d="M240 0 L220 170" stroke="#fff" stroke-width="6"/></svg>
+ ${STORES.map((s,i)=>`<div class="pin ${s.w?'dim':''}" style="left:${s.x}%;top:${s.y}%"><b>${s.w}</b></div>`).join('')}<div class="me" style="left:46%;top:62%"></div></div>
+ <div class="seg" style="margin-top:14px"><button class="on">대기 적은 순</button><button>가까운 순</button></div>
+ ${STORES.slice().sort((a,b)=>a.w-b.w).map(s=>`<button class="store" onclick="S.store=${STORES.indexOf(s)};go('ready')"><div class="sp"><div class="row" style="gap:6px"><b>${s.n}</b>${s.w===0?'<span class="chip ok" style="height:22px;font-size:11px">바로 입장</span>':''}</div><p class="cap">${s.d} · 24시간 · 노터치/브러시</p></div><div style="text-align:right"><div class="wait">${s.w}대</div><p class="cap">${s.w?'약 '+s.m+'분':'대기 없음'}</p></div></button>`).join('')}
+ <p class="cap" style="margin-top:10px">대기 차량은 매장 카메라 기준, 1분마다 갱신돼요.</p></div>${tabs('store')}`,
+ready:()=>{const s=STORES[S.store];const all=S.checks.every(Boolean);return `${topbar(s.n)}<div class="body"><div class="row"><span class="chip ${s.w?'':'ok'}">${s.w?'대기 '+s.w+'대 · 약 '+s.m+'분':'대기 없음'}</span><span class="chip">${s.d}</span></div>
+ <div class="field"><label>세차 코스</label><div class="seg"><button class="on">노터치</button><button>브러시</button></div></div>
+ <div class="h2" style="margin-top:22px;font-size:18px">입장 전에 확인해 주세요</div><p class="cap">처음 오신 분들이 가장 많이 놓치는 4가지예요.</p>
+ ${['사이드미러를 접었어요','오토홀드를 껐어요','기어를 N에 둘 준비가 됐어요','안테나·캐리어를 확인했어요'].map((t,i)=>`<button class="check ${S.checks[i]?'on':''}" onclick="S.checks[${i}]=S.checks[${i}]?0:1;render()"><span class="bx"></span><span style="font-weight:600;font-size:14.5px">${t}</span></button>`).join('')}
+ </div><div class="foot"><button class="btn ${all?'':'ink'}" onclick="${all?"go('washing')":"S.checks=[1,1,1,1];render()"}">${all?'입구에 도착했어요':'모두 확인했어요'}</button><p class="cap" style="text-align:center;margin-top:10px">입구 카메라가 <b style="color:var(--ink)">${S.plate||'123가 4567'}</b>을 인식하면 문이 열려요</p></div>`},
+washing:()=>`${topbar('세차 중',1)}<div class="body" style="text-align:center"><span class="chip p" style="margin-top:4px"><span class="dot" style="background:var(--p);box-shadow:none"></span>${STORES[S.store].n} · 노터치</span>
+ <div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" stroke="#EEECF3" stroke-width="14" fill="none"/><circle id="rg" cx="100" cy="100" r="88" stroke="#6E44FF" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="553" stroke-dashoffset="553" style="transition:stroke-dashoffset .9s var(--ease-out)"/></svg><div class="c"><div><b id="rm">6:00</b><span class="cap">남은 시간</span></div></div></div>
+ <div class="steps" style="text-align:left" id="steps">${['번호판 인식 · 입장','예비 세척','폼 세정','고압 헹굼','건조'].map((t,i)=>`<div class="step"><span class="n">${i+1}</span><div class="tx"><b>${t}</b><span>${['문이 열렸어요','하부·휠 먼저 씻어요','거품으로 오염을 불려요','고압수로 헹궈요','바람으로 물기를 날려요'][i]}</span></div></div>`).join('')}</div>
+ </div><div class="foot"><button class="btn ghost" onclick="finishWash()">완료 화면으로 건너뛰기</button></div>`,
+rate:()=>`${topbar('',1)}<div class="body" style="text-align:center"><div style="width:72px;height:72px;border-radius:24px;background:var(--lime);display:grid;place-items:center;margin:12px auto 0">${I.check.replace('<svg','<svg width="36" height="36"')}</div>
+ <div class="h2" style="margin-top:16px">세차가 끝났어요</div><p class="desc">건조존 <b style="color:var(--ink)">3번 자리</b>가 비어 있어요.<br>무료 진공청소기도 이용할 수 있어요.</p>
+ <div class="card" style="margin-top:20px;text-align:left"><b style="font-size:15px">이번 세차는 어땠나요?</b><div class="stars">${[1,2,3,4,5].map(n=>`<button class="${n<=S.stars?'on':''}" aria-label="${n}점" onclick="S.stars=${n};render()">${I.star}</button>`).join('')}</div>
+ ${S.stars&&S.stars<4?`<p class="cap" style="margin-bottom:8px">어떤 점이 아쉬웠나요? 매장에 바로 전달돼요.</p><div class="tags">${['얼룩이 남았어요','물기가 많아요','휠이 덜 닦였어요','대기가 길었어요','기계 소리가 이상해요'].map(t=>`<button class="${S.tags.includes(t)?'on':''}" onclick="S.tags.includes('${t}')?S.tags=S.tags.filter(x=>x!=='${t}'):S.tags.push('${t}');render()">${t}</button>`).join('')}</div>`:''}
+ ${S.stars>=4?`<p class="cap" style="text-align:center">고마워요! 다음 세차도 기다릴게요.</p>`:''}</div>
+ <div class="banner" style="margin-top:12px;text-align:left"><div class="ico">${I.chart}</div><div><b style="font-size:14px">이번 달 ${3+S.wash}번째 세차</b><p class="cap">1회 결제 대비 ${((3+S.wash)*15000-39900).toLocaleString()}원 아꼈어요</p></div></div>
+ </div><div class="foot"><button class="btn" ${S.stars?'':'disabled'} onclick="toast(S.tags.length?'매장에 전달했어요. 확인 후 알려드릴게요':'평가를 남겼어요');hist=[];setTimeout(()=>go('home'),900)">평가 보내기</button></div>`,
+history:()=>`${topbar('이용 기록')}<div class="body"><div class="card" style="background:var(--ink);color:#fff;border:0"><p class="cap" style="color:#B4B1C4">구독 후 6개월 동안 아낀 금액</p><div class="disp" style="font-size:34px;font-weight:700;margin-top:4px">${((25+S.wash)*15000-6*39900).toLocaleString()}원</div><p class="cap" style="color:#B4B1C4;margin-top:4px">1회 15,000원 × ${25+S.wash}회 − 구독료 6개월</p></div>
+ <div class="card"><div class="row"><b class="h3">월별 세차</b><div class="sp"></div><span class="cap">본전선 3회</span></div>
+ <div class="chart" style="position:relative">${[['7월',4],['8월',5],['9월',3],['10월',6],['11월',4],['12월',3+S.wash]].map(([m,v],i)=>`<div class="${i===5?'on':''}"><b style="font-size:12px;color:var(--ink)">${v}</b><i style="height:${v*14}px"></i>${m}</div>`).join('')}<span style="position:absolute;left:0;right:0;bottom:${3*14+40}px;border-top:1.5px dashed var(--p)"></span></div></div>
+ <div class="row" style="margin:20px 0 4px"><b class="h3">최근 세차</b></div>
+ ${[['12월 2일','하남미사점','노터치','★ 5'],['11월 27일','고덕점','노터치','★ 4'],['11월 21일','하남미사점','브러시','★ 5']].map(r=>`<div class="store"><div class="sp"><b>${r[1]}</b><p class="cap">${r[0]} · ${r[2]}</p></div><span class="cap" style="color:var(--p);font-weight:700">${r[3]}</span></div>`).join('')}
+ </div>${tabs('history')}`,
+manage:()=>`${topbar('내 구독')}<div class="body"><div class="card"><div class="row"><b style="font-size:17px">올패스</b>${S.paused?'<span class="chip">일시정지</span>':'<span class="chip ok">이용 중</span>'}<div class="sp"></div><span class="plate">${S.plate||'123가 4567'}</span></div><div class="divider"></div>
+ <div class="kv"><span>월 구독료</span><b>39,900원</b></div><div class="kv"><span>다음 결제일</span><b>${S.paused?'1월 재개 후':'12월 '+new Date().getDate()+'일'}</b></div><div class="kv"><span>결제 수단</span><b class="mono" style="font-weight:500">카드 •••• 4417</b></div></div>
+ ${[['플랜 변경','올패스 플러스로 바꾸면 폼·왁스 코스 포함'],['차량 변경','번호판을 바꾸면 다음 입장부터 적용'],['결제 수단 변경',''],['알림 설정','결제 3일 전 · 세차 후 7일 경과']].map(([a,b])=>`<button class="store"><div class="sp"><b style="font-weight:600">${a}</b>${b?`<p class="cap">${b}</p>`:''}</div><span style="color:var(--sub)">›</span></button>`).join('')}
+ <button class="store" onclick="S.reason=null;go('cancel')"><div class="sp"><b style="font-weight:600;color:var(--warn)">구독 해지</b><p class="cap">해지해도 결제일까지 이용할 수 있어요</p></div><span style="color:var(--sub)">›</span></button>
+ </div>${tabs('manage')}`,
+cancel:()=>{const R=['자주 이용하지 않아요','가까운 매장이 없어요','세차 품질이 아쉬워요','요금이 부담돼요','차를 바꾸거나 팔아요'];const alt={0:['한 달 일시정지','이번 달은 쉬고, 다음 달에 자동으로 다시 시작해요','pause'],1:['새 매장 오픈 알림','집 근처 3km 안에 매장이 생기면 가장 먼저 알려드려요','bell'],2:['무료 재세차 쿠폰','다음 방문 때 플러스 코스를 한 번 무료로 이용해 보세요','star'],3:['한 달 일시정지','결제 없이 한 달 쉬고 싶을 때 써 보세요','pause'],4:['차량 변경','새 차 번호로 바꾸면 구독을 그대로 이어서 써요','car']};
+ return `${topbar('구독 해지')}<div class="body"><div class="h2">해지하려는 이유를<br>알려주세요</div><p class="desc">더 나은 서비스를 만드는 데 쓸게요.</p><div style="margin-top:14px">
+ ${R.map((r,i)=>`<button class="opt ${S.reason===i?'on':''}" style="padding:14px 16px" onclick="S.reason=${i};render()"><div class="row"><div class="radio"></div><b style="font-weight:600">${r}</b></div></button>`).join('')}</div>
+ ${S.reason!==null?`<div class="card" style="margin-top:16px;border-color:var(--p);animation:pop var(--dur-base) var(--ease-emph)"><div class="row"><div class="ico" style="width:40px;height:40px;border-radius:12px;background:var(--p2);display:grid;place-items:center">${I[alt[S.reason][2]==='pause'?'pause':alt[S.reason][2]]}</div><div class="sp"><b>${alt[S.reason][0]}</b><p class="cap">${alt[S.reason][1]}</p></div></div><button class="btn sm" style="margin-top:12px;width:100%" onclick="S.paused=${alt[S.reason][2]==='pause'};toast('${alt[S.reason][2]==='pause'?'한 달 일시정지했어요':'적용했어요'}');hist=[];setTimeout(()=>go('manage'),900)">${alt[S.reason][0]} 하기</button></div>`:''}
+ </div><div class="foot"><button class="btn ghost" ${S.reason===null?'disabled':''} onclick="toast('해지했어요. 12월 ${new Date().getDate()}일까지 이용할 수 있어요');hist=[];setTimeout(()=>go('home'),1200)">그래도 해지할게요</button></div>`},
+};
+function fillCode(){render();let i=0;timer=setInterval(()=>{S.code='482913'.slice(0,++i);render();if(i>=6)clearInterval(timer)},180)}
+function finishWash(){clearInterval(timer);S.wash=1;S.stars=0;S.tags=[];hist=['home'];cur='rate';render()}
+function runWash(){let t=0;const total=10;const steps=[...document.querySelectorAll('#steps .step')];const tick=()=>{const k=Math.min(4,Math.floor(t/2));steps.forEach((s,i)=>{s.className='step '+(i<k?'done':i===k?'cur':'')});const rg=$('#rg');if(rg)rg.style.strokeDashoffset=553-553*(t/total);const rm=$('#rm');if(rm){const sec=Math.max(0,360-t*36);rm.textContent=Math.floor(sec/60)+':'+String(sec%60).padStart(2,'0')}if(t>=total){clearInterval(timer);setTimeout(finishWash,600)}t++};tick();timer=setInterval(tick,900)}
+function render(back){const r=$('#root');const keep=document.activeElement&&document.activeElement.id;r.innerHTML=`<div class="view ${back?'back':(r.dataset.cur!==cur?'enter':'')}">${V[cur]()}</div>`;r.dataset.cur=cur;
+ if(keep){const e=document.getElementById(keep);if(e&&e.tagName==='INPUT'){e.focus();const v=e.value;e.setSelectionRange(v.length,v.length)}}
+ if(cur==='washing'&&!timer)runWash();
+ $('#nav').innerHTML=NAV.map(([g,items],gi)=>`<div class="stage"><h4><i></i>${g}</h4>${items.map(([id,l],ii)=>`<button class="${id===cur?'on':''}" onclick="jump('${id}')"><u>${String(NAV.slice(0,gi).reduce((a,x)=>a+x[1].length,0)+ii+1).padStart(2,'0')}</u>${l}</button>`).join('')}</div>`).join('');
+ $('#why').innerHTML=`<b>WHY THIS SCREEN</b><p>${WHY[cur]||''}</p>`}
+function jump(id){clearInterval(timer);timer=null;
+ const pre={phone:{phone:'',code:''},car:{phone:'010-1234-5678',code:'482913'},plan:{plate:S.plate||'123가 4567'},pay:{plate:S.plate||'123가 4567'},done:{plate:S.plate||'123가 4567'},ready:{checks:[0,0,0,0]},rate:{stars:0,tags:[],wash:1},cancel:{reason:null}};
+ Object.assign(S,pre[id]||{});if(['home','store','history','manage','ready','washing','rate','cancel'].includes(id)&&!S.plate)S.plate='123가 4567';
+ hist=id==='intro'?[]:['home'];if(['phone','car','plan','pay','done'].includes(id))hist=['intro'];cur=id;render()}
+const _go=go;go=function(id,back){timer&&clearInterval(timer);timer=null;_go(id,back)};
+render();
+</script>
+</body>
+</html>

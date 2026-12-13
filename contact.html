@@ -5,224 +5,55 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Contact — Hayeon Lee</title>
   <meta name="description" content="Hayeon Lee에게 연락하세요. 프로젝트 협업, 프리랜서 문의 등 언제든지 환영합니다." />
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="home.css?v=5" />
 </head>
 <body>
-
-  <!-- ================================================
-       NAVIGATION
-  ================================================ -->
-  <nav class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo">HY<span>.</span></a>
-      <div class="nav__menu">
-        <a href="works.html" class="nav__link">Works</a>
-        <a href="about.html" class="nav__link">About</a>
-        <a href="contact.html" class="nav__link">Contact</a>
-      </div>
-      <a href="contact.html" class="nav__cta">
-        Get in touch
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
-      </a>
-      <button class="nav__hamburger" id="hamburger" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <div class="nav__mobile-menu" id="mobileMenu">
-    <a href="index.html" class="nav__mobile-link">Home</a>
-    <a href="works.html" class="nav__mobile-link">Works</a>
-    <a href="about.html" class="nav__mobile-link">About</a>
-    <a href="contact.html" class="nav__mobile-link">Contact</a>
-  </div>
-
-  <!-- ================================================
-       PAGE HERO
-  ================================================ -->
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-hero__num">04 / Contact</div>
-      <div class="page-hero__flex">
-        <h1 class="page-hero__title">
-          LET'S<br><span class="accent">CONNECT</span>
-        </h1>
-        <p class="page-hero__desc">
-          새로운 프로젝트, 협업 제안, 또는 그냥 안부 인사도 환영합니다. 메시지를 남겨주시면 24시간 이내에 답변 드리겠습니다.
-        </p>
+  <header class="hnav">
+    <div class="wrap">
+      <nav class="hnav__l"><a href="index.html" class="is-home"><span class="key">H</span><span class="lbl">Home</span></a><a href="works.html" class=""><span class="key">W</span><span class="lbl">Work</span></a><a href="works.html#games" class=""><span class="key">P</span><span class="lbl">Play</span></a><a href="about.html" class=""><span class="key">A</span><span class="lbl">About</span></a></nav>
+      <div class="hnav__r">
+        <a href="mailto:arkly.onoff@gmail.com" class="hide-m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Contact</a>
+        <a href="contact.html" class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg>Get in touch</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <!-- ================================================
-       CONTACT LAYOUT
-  ================================================ -->
-  <section class="section">
-    <div class="container">
-      <div class="contact-layout">
-
-        <!-- Info Side -->
-        <div class="reveal">
-          <div class="section-label">Direct Contact</div>
-          <h2 class="contact-info__heading">CONNECT<br> WITH ME</h2>
-          <p class="contact-info__desc">
-            아이디어 단계부터 런칭까지, 디자인의 모든 단계에서 함께할 준비가 되어 있습니다. 먼저 어떤 프로젝트인지 간단하게 알려주세요.
-          </p>
-
-          <div class="contact-items">
-            <a href="mailto:arkly.onoff@gmail.com" class="contact-item">
-              <div class="contact-item__icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-              </div>
-              <div>
-                <div class="contact-item__label">Email</div>
-                <div class="contact-item__value">arkly.onoff@gmail.com</div>
-              </div>
-            </a>
-
-            <a href="https://www.instagram.com/arkly__/" class="contact-item" target="_blank" rel="noopener noreferrer">
-              <div class="contact-item__icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-              </div>
-              <div>
-                <div class="contact-item__label">Instagram</div>
-                <div class="contact-item__value">@arkly__</div>
-              </div>
-            </a>
-
-            <a href="https://www.linkedin.com/in/hayeon-lee-62375125b" class="contact-item" target="_blank" rel="noopener noreferrer">
-              <div class="contact-item__icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
-              </div>
-              <div>
-                <div class="contact-item__label">LinkedIn</div>
-                <div class="contact-item__value">www.linkedin.com/in/hayeon-lee-62375125b</div>
-              </div>
-            </a>
-          </div>
-
-          <!-- Availability Banner -->
-          <div style="margin-top: 40px; padding: 20px 24px; border-radius: 14px; background: var(--accent-light); border: 1.5px solid rgba(var(--accent-rgb), 0.25);">
-            <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 6px;">
-              <span style="display:inline-block; width:8px; height:8px; border-radius:50%; background:#22c55e;"></span>
-              <span style="font-size:12px; font-weight:700; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent);">Currently Available</span>
-            </div>
-            <p style="font-size:15px; font-weight:400; color:var(--gray-600); line-height:1.6;">2027년 상반기 프리랜서 프로젝트를 수락하고 있습니다. 일정과 예산에 대해 이야기해요</p>
-          </div>
+  <main class="wrap">
+    <section class="whead">
+      <h1><b>Let’s connect</b> — 새로운 프로젝트, 협업 제안 등 언제든지 환영합니다.</h1>
+      <p>메일을 보내주시면 24시간 이내에 답변 드리겠습니다.</p>
+    </section>
+    <section class="contact2">
+      <div class="contact2__info">
+        <h2>Connect with me</h2>
+        <p class="contact2__desc">아이디어 단계부터 런칭까지, 디자인의 모든 단계에서 함께할 준비가 되어 있습니다. 먼저 어떤 프로젝트인지 간단하게 알려주세요.</p>
+        <div class="social">
+          <a href="mailto:arkly.onoff@gmail.com" class="social__btn" aria-label="Email" title="arkly.onoff@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m4 7 8 6 8-6"/></svg></a>
+          <a href="https://www.instagram.com/arkly__/" target="_blank" rel="noopener noreferrer" class="social__btn" aria-label="Instagram" title="@arkly__"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.threads.com/@arkly__" target="_blank" rel="noopener noreferrer" class="social__btn" aria-label="Threads" title="@arkly__"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M17.6 8.4C16.6 5.9 14.6 4.5 12 4.5c-4 0-6.6 2.9-6.6 7.5s2.6 7.5 6.6 7.5c3.2 0 5.6-1.8 5.6-4.6 0-2.5-2-4-5-4-2.1 0-3.4 1-3.4 2.4 0 1.3 1.1 2.2 2.6 2.2 2.3 0 3.4-1.7 3.4-4.4 0-1.1-.2-2-.6-2.7"/></svg></a>
+          <a href="https://www.linkedin.com/in/hayeon-lee-62375125b/" target="_blank" rel="noopener noreferrer" class="social__btn" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.94 8.5H3.56V20h3.38V8.5zM5.25 3.5a1.96 1.96 0 1 0 0 3.92 1.96 1.96 0 0 0 0-3.92zM20.44 13.4c0-3.1-1.66-4.55-3.87-4.55-1.79 0-2.59.98-3.04 1.67V8.5h-3.38V20h3.38v-6.06c0-1.6.3-3.15 2.29-3.15 1.96 0 1.99 1.83 1.99 3.25V20h3.38v-6.6h-.75z"/></svg></a>
         </div>
-
-        <!-- Form Side -->
-        <div class="reveal reveal--d1">
-          <div class="contact-form">
-            <div id="formContent">
-              <h3 style="font-size:22px; font-weight:800; letter-spacing:-0.02em; margin-bottom:8px;">메시지 보내기</h3>
-              <p style="font-size:14px; color:var(--gray-400); margin-bottom:32px;">모든 필드를 채워주세요. 빠르게 답변 드릴게요.</p>
-
-              <form id="contactForm" novalidate>
-                <input type="text" name="_honey" class="form-honey" tabindex="-1" autocomplete="off" aria-hidden="true" />
-
-                <div class="form-row">
-                  <div class="form-group">
-                    <label class="form-label" for="name">이름</label>
-                    <input class="form-input" type="text" id="name" name="name" placeholder="홍길동" required aria-describedby="nameError" />
-                    <p class="form-field-error" id="nameError" role="alert" hidden>이름을 입력해 주세요.</p>
-                  </div>
-                  <div class="form-group">
-                    <label class="form-label" for="email">이메일</label>
-                    <input class="form-input" type="email" id="email" name="email" placeholder="you@example.com" required aria-describedby="emailError" />
-                    <p class="form-field-error" id="emailError" role="alert" hidden>이메일을 입력해 주세요.</p>
-                  </div>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="subject">프로젝트 종류</label>
-                  <input class="form-input" type="text" id="subject" name="subject" placeholder="예: UI/UX 디자인, 브랜딩, 웹디자인..." required aria-describedby="subjectError" />
-                  <p class="form-field-error" id="subjectError" role="alert" hidden>프로젝트 종류를 입력해 주세요.</p>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="budget">예산 범위</label>
-                  <input class="form-input" type="text" id="budget" name="budget" placeholder="예: 500만원 ~ 1,000만원" required aria-describedby="budgetError" />
-                  <p class="form-field-error" id="budgetError" role="alert" hidden>예산 범위를 입력해 주세요.</p>
-                </div>
-
-                <div class="form-group">
-                  <label class="form-label" for="message">프로젝트 내용</label>
-                  <p class="form-field-hint" id="messageHint">500자 이내로 작성해 주세요. <span id="messageCount">0</span>/500</p>
-                  <textarea class="form-textarea" id="message" name="message" maxlength="500" placeholder="프로젝트에 대해 자세히 알려주세요. 어떤 문제를 해결하고 싶으신가요?" required aria-describedby="messageHint messageError"></textarea>
-                  <p class="form-field-error" id="messageError" role="alert" hidden>프로젝트 내용을 입력해 주세요.</p>
-                </div>
-
-                <p class="form-error" id="formError" role="alert" hidden>메시지 전송에 실패했습니다. 잠시 후 다시 시도하거나 이메일로 직접 연락해 주세요.</p>
-
-                <button type="submit" class="form-submit" id="formSubmit">
-                  메시지 보내기 →
-                </button>
-              </form>
-            </div>
-
-            <!-- Success State -->
-            <div class="form-success" id="formSuccess">
-              <div class="form-success__icon">
-                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
-              </div>
-              <h3>메시지가 전송되었습니다!</h3>
-              <p>소중한 연락 감사합니다.<br>24시간 이내에 답변 드리겠습니다.</p>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================
-       MAP / LOCATION
-  ================================================ -->
-  <section class="section" style="padding-top: 0;">
-    <div class="container">
-      <div style="border-radius: 20px; overflow: hidden; background: var(--gray-100); height: 240px; display: flex; align-items: center; justify-content: center; border: 1.5px solid var(--gray-200); position: relative;">
-        <div style="text-align:center; position: relative; z-index: 1;">
-          <div style="font-size: 40px; margin-bottom: 12px;">📍</div>
-          <div style="font-size: 20px; font-weight: 800; letter-spacing: -0.02em;">Seoul, South Korea</div>
-          <div style="font-size: 14px; font-weight: 400; color: var(--gray-400); margin-top: 4px;">GMT+9 · KST</div>
-        </div>
-        <!-- Decorative circles -->
-        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:120px; height:120px; border-radius:50%; border: 1px solid var(--gray-200);"></div>
-        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:200px; height:200px; border-radius:50%; border: 1px solid var(--gray-200);"></div>
-        <div style="position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:300px; height:300px; border-radius:50%; border: 1px solid var(--gray-200);"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ================================================
-       FOOTER
-  ================================================ -->
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <div class="footer__logo">HY<span>.</span></div>
-          <div class="footer__tagline">Visual Designer based in Seoul</div>
-        </div>
-        <nav class="footer__links">
-          <a href="works.html">Works</a>
-          <a href="about.html">About</a>
-          <a href="contact.html">Contact</a>
-        </nav>
-        <div class="footer__social">
-          <a href="https://www.instagram.com/arkly__/" title="Instagram" target="_blank" rel="noopener noreferrer">Ig</a>
-          <a href="https://www.linkedin.com/in/hayeon-lee-62375125b" title="LinkedIn" target="_blank" rel="noopener noreferrer">Li</a>
-          <a href="https://dribbble.com/jisoolee" title="Dribbble" target="_blank" rel="noopener noreferrer">Dr</a>
+        <div class="cinfo">
+          <div class="cinfo__row"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span>Seoul, South Korea</span><em id="clock">GMT+9 · KST</em></div>
+          <div class="cinfo__row"><span class="avail__dot"></span><span><b>Currently Available</b> — 2027년 상반기 프리랜서 프로젝트를 수락하고 있습니다. 일정과 예산에 대해 이야기해요</span></div>
         </div>
       </div>
-      <div class="footer__bottom">
-        <span class="footer__copy">© 2026 Hayeon Lee. All rights reserved.</span>
-        <a href="mailto:arkly.onoff@gmail.com" class="footer__email">arkly.onoff@gmail.com</a>
+      <div class="contact-form mailcard">
+        <h3 class="cf__title">메일로 연락해 주세요</h3>
+        <p class="cf__sub">프로젝트 종류, 일정, 예산 범위를 함께 적어주시면 24시간 이내에 답변 드리겠습니다.</p>
+        <a href="mailto:arkly.onoff@gmail.com?subject=%5BPortfolio%5D%20%EB%AC%B8%EC%9D%98" class="form-submit mailcard__btn">메일 보내기 →</a>
+        <p class="mailcard__addr">arkly.onoff@gmail.com</p>
       </div>
+    </section>
+  </main>
+  <footer class="hfoot">
+    <div class="wrap">
+      <span>© 2026 Hayeon Lee · Product Designer based in Seoul</span>
+      <div class="hfoot__links"><a href="mailto:arkly.onoff@gmail.com">arkly.onoff@gmail.com</a><a href="https://www.linkedin.com/in/hayeon-lee-62375125b/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/arkly__/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
     </div>
   </footer>
-
-  <script src="script.js"></script>
+  <script>
+    (function(){var c=document.getElementById('clock');function t(){c.textContent=new Intl.DateTimeFormat('ko-KR',{timeZone:'Asia/Seoul',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())+' KST'}t();setInterval(t,30000)})();
+  </script>
 </body>
 </html>

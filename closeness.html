@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>클로즈니스 — 공식적인 가까움 — Hayeon Lee</title>
+  <meta name="description" content="공적으로 가까워지고 싶은 팬의 마음을 담은 팬덤 IP 메시지 앱" />
+  <link rel="stylesheet" href="home.css?v=8" />
+  <link rel="stylesheet" href="case.css?v=2" />
+  <link rel="stylesheet" href="replay.css?v=2" />
+</head>
+<body>
+  <header class="hnav">
+    <div class="wrap">
+      <nav class="hnav__l"><a href="index.html" class="is-home"><span class="key">H</span><span class="lbl">Home</span></a><a href="works.html" class="is-on "><span class="key">W</span><span class="lbl">Work</span></a><a href="works.html#games" class=""><span class="key">P</span><span class="lbl">Play</span></a><a href="about.html" class=""><span class="key">A</span><span class="lbl">About</span></a></nav>
+      <div class="hnav__r">
+        <a href="mailto:arkly.onoff@gmail.com" class="hide-m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Contact</a>
+        <a href="contact.html" class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg>Get in touch</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="cs">
+      <aside class="cs__aside">
+        <div class="cs__toc">
+          <a href="works.html" class="cs__back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
+          <div class="cs__mode"><button class="on" data-mode="full">Full</button><button data-mode="tldr">TL;DR</button></div>
+          <nav class="cs__nav"><a href="#overview" data-id="overview" data-tldr>Overview</a><a href="#impact" data-id="impact" data-tldr>Impact</a><a href="#use-case" data-id="use-case">Use Case</a><a href="#research" data-id="research">Research</a><a href="#process" data-id="process">Process</a><a href="#key-features" data-id="key-features">Key Features</a><a href="#components" data-id="components">Components</a><a href="#ai-workflow" data-id="ai-workflow">AI Workflow</a><a href="#outcomes" data-id="outcomes" data-tldr>Outcomes</a></nav>
+        </div>
+      </aside>
+      <article class="cs__main">
+        <section class="sec" id="overview" data-tldr style="padding-top:0">
+          <h1 class="cs__title">클로즈니스 — 공식적인 가까움</h1>
+          <p class="cs__sub">공적으로 가까워지고 싶은 팬의 마음을 담은 팬덤 IP 메시지 앱</p>
+          <p class="cs__ov">팬은 아티스트와 가까워지고 싶지만, 사적인 선을 넘는 가까움은 아티스트에게도 팬에게도 위험합니다. 클로즈니스는 <u>공식적으로 허락된 만큼만 가까워지는</u> 메시지 앱입니다. 게시물은 아티스트가 직접 쓰고, 답장과 오늘의 카드는 AI가 아티스트의 말투로 만든다는 것을 화면마다 밝힙니다. 데모 버전으로, 반응은 실제 AI 대신 미리 써 둔 샘플에서 고릅니다.</p>
+          <dl class="cs__meta"><div><dt>Role</dt><dd>Solo — Product Design · Prototype</dd></div><div><dt>Years</dt><dd>2026.12</dd></div><div><dt>Scope</dt><dd>Fandom IP, Mobile UI, Theme Tokens</dd></div></dl>
+          <div class="cs__chips"><span>4 min read</span><a href="https://official-closeness.vercel.app/" target="_blank" rel="noopener noreferrer">앱 열기 ↗</a></div>
+          <div style="display:flex;gap:16px;justify-content:center;flex-wrap:wrap;background:#F4F1EE;border-radius:20px;padding:28px 16px"><div style="width:200px;background:#171526;border-radius:30px;padding:6px"><img src="assets/closeness/select-l.webp" alt="" style="width:100%;display:block;border-radius:25px"></div><div style="width:200px;background:#171526;border-radius:30px;padding:6px"><img src="assets/closeness/home-l.webp" alt="" style="width:100%;display:block;border-radius:25px"></div><div style="width:200px;background:#171526;border-radius:30px;padding:6px"><img src="assets/closeness/chat.webp" alt="" style="width:100%;display:block;border-radius:25px"></div><div style="width:200px;background:#171526;border-radius:30px;padding:6px"><img src="assets/closeness/home-d.webp" alt="" style="width:100%;display:block;border-radius:25px"></div></div><p class="rp__cap">실제 데모 화면 · <a href="https://official-closeness.vercel.app/" target="_blank" rel="noopener" style="text-decoration:underline">앱 직접 써보기 ↗</a></p>
+        </section>
+      <section class="sec sec--split " id="challenge" data-tldr><h2>Challenge</h2><div><p class="body">팬덤 메시지 서비스는 "아티스트와 1:1로 대화하는 느낌"을 팔지만, 그 느낌이 커질수록 팬은 진짜 아티스트가 읽는다고 오해하고, 아티스트의 위치·일정 같은 사적인 정보가 새어 나갈 위험도 커집니다.</p><p class="body">목표는 <u>가까움은 주되, 무엇이 아티스트 본인이고 무엇이 AI인지, 어디까지가 공개인지를 숨기지 않는 것</u>이었습니다.</p></div></section>
+      <section class="sec sec--split " id="impact" data-tldr><h2>Impact</h2><div><div class="stats"><div class="stat"><b>2</b><span>아티스트별 테마 — Warm light · Night lime</span></div><div class="stat"><b>3</b><span>탭 — 메시지 · 추억 카드 · 아티스트</span></div><div class="stat"><b>100%</b><span>AI가 만든 반응에 붙는 AI 표시</span></div><div class="stat"><b>2</b><span>언어 — 한국어 · English</span></div></div></div></section>
+      <section class="sec sec--top" id="use-case"><h2 class="sec__h">누가 쓰는가</h2><div class="cards"><div class="card"><small>User Type 1</small><b>가까워지고 싶은 팬</b><p>아티스트의 하루를 알고 싶고, 내 이야기에 반응을 받고 싶은 사람</p></div><div class="card"><small>User Type 2</small><b>아티스트 · 소속사</b><p>팬과의 거리를 좁히되, 사생활과 일정은 지키고 싶은 쪽</p></div></div></section>
+      <section class="sec sec--top" id="research"><h2 class="sec__h">설계 원칙</h2><div class="cards"><div class="card"><small>Honesty</small><b>AI는 AI라고 말한다</b><p>답장마다 "AI 답장", 입력창 아래에 "실시간으로 읽은 건 아니에요"를 고정으로 둡니다.</p></div><div class="card"><small>Safety</small><b>장소와 시간은 늦게</b><p>오늘의 카드는 일정이 끝난 뒤에 공개하고, 진행 중에는 "장소와 시간은 공개하지 않아요"만 보여줍니다.</p></div><div class="card"><small>Control</small><b>기억은 팬이 지운다</b><p>AI가 기억한 내용("요즘 일이 많음")을 바로 보여주고, 그 자리에서 지울 수 있게 했습니다.</p></div><div class="card"><small>Keepsake</small><b>대화는 카드로 남는다</b><p>마음에 든 답장은 추억 카드로 저장해 아티스트별로 모아 봅니다.</p></div></div></section>
+      <section class="sec sec--top" id="process"><h2 class="sec__h">Design Process</h2><ol class="steps"><li><i>01</i><div><b>거리 정의</b><p>팬이 원하는 가까움과 아티스트가 허락할 수 있는 가까움 사이에 선을 긋고, 이름을 "공식적인 가까움"으로 정했습니다.</p></div></li><li><i>02</i><div><b>콘텐츠 출처 분리</b><p>아티스트 작성 게시물, 키워드 기반 AI 카드, AI 답장을 서로 다른 라벨로 구분했습니다.</p></div></li><li><i>03</i><div><b>아티스트별 테마 토큰</b><p>색, 글자 굵기·자간, 말풍선 둥글기, 반응 속도를 아티스트마다 토큰으로 정의해 같은 구조에 다른 성격을 입혔습니다.</p></div></li><li><i>04</i><div><b>기억과 수집</b><p>기억 표시와 지우기, 추억 카드 저장으로 대화가 쌓이는 경험을 만들었습니다.</p></div></li></ol></section>
+      <section class="sec sec--top" id="key-features"><h2 class="sec__h">Key Features</h2><div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:28px"><figure style="width:210px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/closeness/select-l.webp" alt="아티스트 선택 · 테마 토큰 미리보기" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">아티스트 선택 · 테마 토큰 미리보기</figcaption></figure><figure style="width:210px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/closeness/home-l.webp" alt="오늘의 카드 · 일정 중 비공개" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">오늘의 카드 · 일정 중 비공개</figcaption></figure><figure style="width:210px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/closeness/chat.webp" alt="AI 답장 · 기억 표시와 지우기" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">AI 답장 · 기억 표시와 지우기</figcaption></figure><figure style="width:210px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/closeness/cards.webp" alt="추억 카드 모음" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">추억 카드 모음</figcaption></figure></div></section>
+      <section class="sec sec--top" id="components"><h2 class="sec__h">Theme Tokens</h2><p class="sec__d">같은 컴포넌트에 아티스트별 토큰만 바꿔 성격을 다르게 했습니다.</p><div class="cards"><div class="card"><small>Warm light</small><b>해온 · 싱어송라이터</b><p>Pretendard 700 · -0.025em / 말풍선 20/6px · 카드 24px / 등장 420ms · 답장 1400ms</p></div><div class="card"><small>Night lime</small><b>키로 · 래퍼 · 프로듀서</b><p>Pretendard 800 · -0.04em / 말풍선 10/2px · 카드 14px / 등장 160ms · 답장 700ms</p></div></div><div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:28px"><figure style="width:200px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/closeness/select-d.webp" alt="키로 — Night lime 테마" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">키로 — Night lime 테마</figcaption></figure><figure style="width:200px;margin:0"><div style="background:#171526;border-radius:30px;padding:6px"><img src="assets/closeness/home-d.webp" alt="같은 홈, 다른 토큰" loading="lazy" style="width:100%;display:block;border-radius:25px"></div><figcaption style="font-size:13px;color:#6b6b70;margin-top:10px;line-height:1.5">같은 홈, 다른 토큰</figcaption></figure></div></section>
+      <section class="sec sec--split " id="ai-workflow"><h2>AI Workflow</h2><div><p class="body">아티스트가 남긴 키워드("뿌듯함", "목이 살짝 칼칼")로 오늘의 카드를 만들고, 팬의 답장에는 아티스트의 말투로 반응하는 구조를 설계했습니다.</p><p class="body">데모에서는 실제 AI 대신 미리 써 둔 샘플에서 반응을 고르지만, <u>반응 크기·기억·공개 범위 규칙은 실서비스 설계와 같게</u> 만들었습니다.</p></div></section>
+      <section class="sec sec--split " id="outcomes" data-tldr><h2>Outcomes</h2><div><p class="body">막 만든 데모로, 아직 팬·아티스트 검증 전입니다.</p><p class="body">다음 단계는 팬이 AI 표시를 보고도 가까움을 느끼는지, 그리고 아티스트 쪽에서 키워드만 남기는 부담이 충분히 작은지 확인하는 것입니다.</p></div></section>
+        <div class="cs__next">
+          <a href="works.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All Works</a>
+          <a href="onyx-architecture.html" style="text-align:right"><span><small>Next</small>Design System AI</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="hfoot">
+    <div class="wrap">
+      <span>© 2026 Hayeon Lee · Product Designer based in Seoul</span>
+      <div class="hfoot__links"><a href="mailto:arkly.onoff@gmail.com">arkly.onoff@gmail.com</a><a href="https://www.linkedin.com/in/hayeon-lee-62375125b" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/arkly__/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
+    </div>
+  </footer>
+  <script src="replay.js?v=2"></script>
+  <script>
+    (function(){
+      var links=[].slice.call(document.querySelectorAll('.cs__nav a')),secs=links.map(function(a){return document.getElementById(a.dataset.id)});
+      function spy(){var y=window.scrollY+window.innerHeight*0.3,cur=links[0];secs.forEach(function(s,i){if(s&&s.offsetParent!==null&&s.offsetTop<=y)cur=links[i]});links.forEach(function(a){a.classList.toggle('on',a===cur)})}
+      window.addEventListener('scroll',spy,{passive:true});spy();
+      [].slice.call(document.querySelectorAll('.cs__mode button')).forEach(function(b){b.addEventListener('click',function(){
+        var t=b.dataset.mode==='tldr';document.body.classList.toggle('tldr',t);
+        document.querySelectorAll('.cs__mode button').forEach(function(x){x.classList.toggle('on',x===b)});
+        links.forEach(function(a){a.classList.toggle('is-hidden',t&&!a.hasAttribute('data-tldr'))});spy();
+      })});
+    })();
+  </script>
+</body>
+</html>

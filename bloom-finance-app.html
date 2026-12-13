@@ -3,273 +3,75 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Enterprise Data Warehouse — Hayeon Lee</title>
-  <meta name="description" content="대기업 데이터 웨어하우스 운영 대시보드 UX/UI 케이스 스터디. 보안상 더미 데이터로 구성된 간접 시연입니다." />
-  <link rel="stylesheet" href="style.css" />
+  <title>현대카드 BI Portal — Hayeon Lee</title>
+  <meta name="description" content="데이터가 밀집된 업무 화면을 하나의 패턴으로" />
+  <link rel="stylesheet" href="home.css?v=8" />
+  <link rel="stylesheet" href="case.css?v=2" />
+  <link rel="stylesheet" href="replay.css?v=2" />
 </head>
-<body class="case-page">
-
-  <nav class="nav" id="nav">
-    <div class="nav__inner">
-      <a href="index.html" class="nav__logo">HY<span>.</span></a>
-      <div class="nav__menu">
-        <a href="works.html" class="nav__link">Works</a>
-        <a href="about.html" class="nav__link">About</a>
-        <a href="contact.html" class="nav__link">Contact</a>
-      </div>
-      <a href="contact.html" class="nav__cta">
-        Get in touch
-        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
-      </a>
-      <button class="nav__hamburger" id="hamburger" aria-label="메뉴 열기">
-        <span></span><span></span><span></span>
-      </button>
-    </div>
-  </nav>
-
-  <div class="nav__mobile-menu" id="mobileMenu">
-    <a href="index.html" class="nav__mobile-link">Home</a>
-    <a href="works.html" class="nav__mobile-link">Works</a>
-    <a href="about.html" class="nav__mobile-link">About</a>
-    <a href="contact.html" class="nav__mobile-link">Contact</a>
-  </div>
-
-  <section class="page-hero">
-    <div class="container">
-      <div class="page-hero__num">Works / Case Study</div>
-      <div class="page-hero__flex">
-        <h1 class="page-hero__title">
-          ENTERPRISE<br><span class="accent">DATA WAREHOUSE</span>
-        </h1>
-        <p class="page-hero__desc">
-          대기업 데이터 웨어하우스 운영 조직을 위한 집계·품질·SLA Admin Data Warehouse UX/UI입니다.
-        </p>
+<body>
+  <header class="hnav">
+    <div class="wrap">
+      <nav class="hnav__l"><a href="index.html" class="is-home"><span class="key">H</span><span class="lbl">Home</span></a><a href="works.html" class="is-on "><span class="key">W</span><span class="lbl">Work</span></a><a href="works.html#games" class=""><span class="key">P</span><span class="lbl">Play</span></a><a href="about.html" class=""><span class="key">A</span><span class="lbl">About</span></a></nav>
+      <div class="hnav__r">
+        <a href="mailto:arkly.onoff@gmail.com" class="hide-m"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Contact</a>
+        <a href="contact.html" class="pill"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12a8 8 0 0 1-11.5 7.2L4 21l1.8-5.5A8 8 0 1 1 21 12z"/></svg>Get in touch</a>
       </div>
     </div>
-  </section>
+  </header>
 
-  <section class="section case-section">
-    <div class="container">
-      <div class="case-meta reveal">
-        <div class="case-meta__item">
-          <div class="case-meta__label">Year</div>
-          <div class="case-meta__value">2025</div>
+  <main class="wrap">
+    <div class="cs">
+      <aside class="cs__aside">
+        <div class="cs__toc">
+          <a href="works.html" class="cs__back"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>Back</a>
+          <div class="cs__mode"><button class="on" data-mode="full">Full</button><button data-mode="tldr">TL;DR</button></div>
+          <nav class="cs__nav"><a href="#overview" data-id="overview" data-tldr>Overview</a><a href="#impact" data-id="impact" data-tldr>Impact</a><a href="#use-case" data-id="use-case">Use Case</a><a href="#research" data-id="research">Research</a><a href="#process" data-id="process">Process</a><a href="#key-features" data-id="key-features">Key Features</a><a href="#components" data-id="components">Components</a><a href="#ai-workflow" data-id="ai-workflow">AI Workflow</a><a href="#outcomes" data-id="outcomes" data-tldr>Outcomes</a></nav>
         </div>
-        <div class="case-meta__item">
-          <div class="case-meta__label">Role</div>
-          <div class="case-meta__value">UX/UI Design</div>
+      </aside>
+      <article class="cs__main">
+        <section class="sec" id="overview" data-tldr style="padding-top:0">
+          <h1 class="cs__title">현대카드 BI Portal</h1>
+          <p class="cs__sub">데이터가 밀집된 업무 화면을 하나의 패턴으로</p>
+          <p class="cs__ov">현대카드 사내 BI 포털을 클라우드로 이관하면서, 화면마다 달랐던 검색·목록·상세 배치를 <u>하나의 조회 패턴으로 기준화</u>하고 React 프로토타입으로 기획·개발팀과 검증한 프로젝트입니다.</p>
+          <dl class="cs__meta"><div><dt>Role</dt><dd>Product Designer</dd></div><div><dt>Years</dt><dd>2025 — 2026 · 현대카드</dd></div><div><dt>Scope</dt><dd>UI/UX, Pattern System, Prototyping</dd></div></dl>
+          <div class="cs__chips"><span>4 min read</span></div>
+          <div class="rp" data-video="assets/video/bi.mp4" data-poster="assets/video/bi.jpg" data-url="bi-portal · 테이블 정보"></div><p class="rp__cap">실제 화면 녹화 (보안을 위해 샘플 데이터로 재구성한 프로토타입) · 검색 → 조회 → 목록 선택 → 상세 탭 전환</p>
+        </section>
+      <section class="sec sec--split " id="challenge" data-tldr><h2>Challenge</h2><div><p class="body">테이블·컬럼 메타정보처럼 한 화면에 수십 개의 속성이 들어가는 조회 화면이 많았습니다. 화면마다 검색 조건의 위치, 목록과 상세의 관계, 탭 구성이 달라 사용자는 화면을 옮길 때마다 구조를 새로 익혀야 했습니다.</p><p class="body">클라우드 이관은 화면을 그대로 옮기는 작업이 아니라, <u>흩어진 구조를 다시 정리할 기회</u>였습니다.</p></div></section>
+      <section class="sec sec--split " id="impact" data-tldr><h2>Impact</h2><div><div class="stats"><div class="stat"><b>6</b><span>메가메뉴로 정리한 대메뉴</span></div><div class="stat"><b>4 Steps</b><span>조회 화면의 공통 레이아웃 패턴</span></div><div class="stat"><b>6</b><span>정보 밀도를 나눈 테이블 상세 탭</span></div><div class="stat"><b>React</b><span>클릭 가능한 프로토타입으로 검증</span></div></div></div></section>
+      <section class="sec sec--top" id="use-case"><h2 class="sec__h">누가 쓰는가</h2><div class="cards"><div class="card"><small>User Type 1</small><b>데이터 분석 담당자</b><p>분석에 필요한 테이블과 컬럼을 찾고, 정의·매핑 정보를 확인해 바로 활용합니다.</p></div><div class="card"><small>User Type 2</small><b>데이터 관리 담당자</b><p>적재 이력, 적재 프로그램, 변경 이력, 권한 통제 여부처럼 운영 정보를 확인합니다.</p></div></div></section>
+      <section class="sec sec--top" id="research"><h2 class="sec__h">기존 화면과 흐름 분석</h2><p class="sec__d">기존 서비스 화면과 사용자 흐름을 분석해 무엇을 바꾸고 무엇을 유지할지 정했습니다.</p><div class="cards"><div class="card"><small>Finding</small><b>화면마다 다른 배치</b><p>같은 "찾고 → 고르고 → 확인하는" 일을 하는데도 화면마다 조작 방식이 달랐습니다.</p></div><div class="card"><small>Finding</small><b>한 화면, 수십 개 속성</b><p>속성을 한 번에 펼쳐 보여주면 비교가 어렵고, 원하는 값을 찾기까지 오래 걸렸습니다.</p></div><div class="card"><small>Finding</small><b>흩어진 메뉴</b><p>대메뉴 아래 기능이 흩어져 있어 원하는 화면으로 가는 길이 길었습니다.</p></div><div class="card"><small>Decision</small><b>패턴 하나로 통일</b><p>개별 화면을 다듬기보다 모든 조회 화면에 적용할 하나의 패턴을 먼저 정하기로 했습니다.</p></div></div></section>
+      <section class="sec sec--top" id="process"><h2 class="sec__h">Design Process</h2><ol class="steps"><li><i>01</i><div><b>현황 분석</b><p>기존 화면과 사용자 흐름을 분석해 개선 방향을 설계했습니다.</p></div></li><li><i>02</i><div><b>내비게이션 재정비</b><p>대메뉴 6개(사용자 META, 데이터분석, 이용통계, 커뮤니케이션, SYSTEM, CRMS)를 메가메뉴로 정리했습니다.</p></div></li><li><i>03</i><div><b>조회 패턴 정의</b><p>"검색 필터 → 목록 → 상세 탭 → 키-값 그리드"를 공통 패턴으로 정했습니다.</p></div></li><li><i>04</i><div><b>화면 적용</b><p>테이블 정보·컬럼 정보 등 조회 화면에 같은 패턴을 적용했습니다.</p></div></li><li><i>05</i><div><b>프로토타입 검증</b><p>React와 Vite로 클릭 가능한 프로토타입을 직접 구현해 기획·개발팀과 변경 사항을 검토했습니다.</p></div></li></ol></section>
+      <section class="sec sec--top" id="key-features"><h2 class="sec__h">Key Features</h2><div class="feats"><div class="feat"><div class="feat__t">목록 + 상세 동시 보기</div><p class="feat__d">왼쪽 목록에서 테이블을 고르면 오른쪽 상세가 바뀌어, 화면을 오가지 않고 비교할 수 있습니다.</p><div class="shot"><img src="assets/home/bi-detail-left.webp" alt="목록 + 상세 동시 보기" loading="lazy"></div></div><div class="feat"><div class="feat__t">상세 탭 + 키-값 그리드</div><p class="feat__d">테이블 정보, 컬럼 목록, 컬럼 매핑, 변경이력, 적재 이력, 적재 프로그램 6개 탭으로 정보 밀도를 나누고, 속성은 같은 그리드 규칙으로 배치했습니다.</p><div class="shot"><img src="assets/home/bi-detail-right.webp" alt="상세 탭 + 키-값 그리드" loading="lazy"></div></div></div></section>
+      <section class="sec sec--top" id="components"><h2 class="sec__h">Pattern Components</h2><p class="sec__d">모든 조회 화면이 공유하는 네 가지 구성 요소입니다.</p><div class="pattern2"><div><small>01</small><b>검색 필터</b><p>스키마·테이블명·컬럼명 등 조건을 상단 한 줄에 고정</p></div><div><small>02</small><b>목록</b><p>선택 상태가 분명한 좌측 리스트</p></div><div><small>03</small><b>상세 탭</b><p>정보 밀도를 탭으로 분리</p></div><div><small>04</small><b>키-값 그리드</b><p>같은 규칙의 3열 속성 배치</p></div></div><p class="note">보안 정책상 실제 화면과 데이터는 공개하지 않으며, 이미지는 샘플 값으로 다시 구성했습니다.</p></section>
+      <section class="sec sec--split " id="ai-workflow"><h2>AI Workflow</h2><div><p class="body">정적인 시안 대신 <u>React·Vite 코드 프로토타입으로 바로 옮겨</u>, 기획·개발팀이 실제로 클릭해 보며 리뷰하는 흐름을 만들었습니다.</p><p class="body">디자인 단계에서 코드로 검증하니, 개발 단계에서 생길 표현 차이를 미리 줄일 수 있었습니다.</p></div></section>
+      <section class="sec sec--split " id="outcomes" data-tldr><h2>Outcomes</h2><div><p class="body">데이터 밀도가 높은 B2B 화면에서는 화면 하나하나를 다듬는 것보다 <u>같은 패턴을 반복해 사용자가 구조를 한 번만 익히게 하는 것</u>이 사용성을 지키는 방법이었습니다.</p><p class="body">정해진 패턴은 이후 새 조회 화면을 만들 때 그대로 적용할 수 있는 기준이 되었습니다.</p></div></section>
+        <div class="cs__next">
+          <a href="works.html"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>All Works</a>
+          <a href="terra-brand-system.html" style="text-align:right"><span><small>Next</small>Figma Enterprise Consulting</span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
         </div>
-        <div class="case-meta__item">
-          <div class="case-meta__label">Scope</div>
-          <div class="case-meta__value">Data Warehouse Ops</div>
-        </div>
-        <div class="case-meta__item">
-          <div class="case-meta__label">Focus</div>
-          <div class="case-meta__value">Monitoring &amp; Governance</div>
-        </div>
-      </div>
-
-      <div class="case-copy reveal reveal--d1">
-        <p>수십 개 부서의 데이터 운영 현황과 배치 수행 결과, 권한·거버넌스 상태를 통합적으로 관리할 수 있도록 정보 우선순위와 시각 계층을 재설계했습니다.</p>
-        <p>운영자는 배치 실패·지연 구간과 시스템 이상 현황을 빠르게 식별할 수 있으며, 데이터 관리 조직은 품질·권한·감사 이력을 효율적으로 추적할 수 있습니다.</p>
-        <p>또한 메타데이터 조회, 사용자 테이블 관리, 모니터링 대시보드, 결재·권한 프로세스를 하나의 포털 경험으로 통합해 데이터 업무 접근성과 운영 효율을 개선했습니다.</p>
-        <p>실제 시스템·데이터·고객 정보는 포함하지 않았으며, 아래 화면은 포털 리디자인 기반의 포트폴리오용 더미 시안입니다.</p>
-      </div>
-
-      <div class="case-notice reveal reveal--d2">
-        <strong>Security Notice</strong>
-        <p>본 페이지의 수치·도메인·파이프라인명은 모두 가상 데이터이며, 대기업 보안 정책에 따라 실제 파일·화면·링크는 연결하지 않습니다.</p>
-      </div>
+      </article>
     </div>
-  </section>
-
-  <section class="section case-dashboard-section">
-    <div class="container">
-      <div class="section-header reveal">
-        <div>
-          <div class="section-label">Dummy Dashboard</div>
-          <h2 class="section-title">운영 <span class="accent">스냅샷</span></h2>
-        </div>
-        <p class="case-dashboard__caption">도메인 필터를 바꿔 더미 지표와 파이프라인 목록이 어떻게 갱신되는지 확인해 보세요.</p>
-      </div>
-
-      <div class="dwh-dashboard reveal" id="dwhDashboard">
-        <div class="dwh-dashboard__top">
-          <div>
-            <div class="dwh-dashboard__eyebrow">Enterprise DWH / Ops Console</div>
-            <h3 class="dwh-dashboard__title">Daily Warehouse Health</h3>
-          </div>
-          <div class="dwh-dashboard__status">
-            <span class="dwh-dashboard__status-dot"></span>
-            Snapshot · Dummy Data
-          </div>
-        </div>
-
-        <div class="dwh-dashboard__filters" role="tablist" aria-label="도메인 필터">
-          <button type="button" class="dwh-filter is-active" data-domain="all" role="tab" aria-selected="true">All Domains</button>
-          <button type="button" class="dwh-filter" data-domain="sales" role="tab" aria-selected="false">Sales</button>
-          <button type="button" class="dwh-filter" data-domain="finance" role="tab" aria-selected="false">Finance</button>
-          <button type="button" class="dwh-filter" data-domain="ops" role="tab" aria-selected="false">Operations</button>
-        </div>
-
-        <div class="dwh-dashboard__kpis">
-          <article class="dwh-kpi">
-            <div class="dwh-kpi__label">Active Pipelines</div>
-            <div class="dwh-kpi__value" data-kpi="pipelines">128</div>
-            <div class="dwh-kpi__delta is-up">+4.2% vs yesterday</div>
-          </article>
-          <article class="dwh-kpi">
-            <div class="dwh-kpi__label">Data Quality Score</div>
-            <div class="dwh-kpi__value" data-kpi="quality">98.4%</div>
-            <div class="dwh-kpi__delta is-up">+0.6pt</div>
-          </article>
-          <article class="dwh-kpi">
-            <div class="dwh-kpi__label">SLA Compliance</div>
-            <div class="dwh-kpi__value" data-kpi="sla">99.1%</div>
-            <div class="dwh-kpi__delta is-down">-0.2pt</div>
-          </article>
-          <article class="dwh-kpi">
-            <div class="dwh-kpi__label">Open Incidents</div>
-            <div class="dwh-kpi__value" data-kpi="incidents">3</div>
-            <div class="dwh-kpi__delta is-neutral">2 critical</div>
-          </article>
-        </div>
-
-        <div class="dwh-dashboard__grid">
-          <article class="dwh-panel dwh-panel--chart">
-            <div class="dwh-panel__head">
-              <h4>Ingestion Volume</h4>
-              <span>Last 24h · TB</span>
-            </div>
-            <svg class="dwh-chart" viewBox="0 0 560 180" role="img" aria-label="더미 수집량 추이 차트">
-              <defs>
-                <linearGradient id="dwhArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stop-color="rgba(90, 60, 250, 0.45)" />
-                  <stop offset="100%" stop-color="rgba(90, 60, 250, 0)" />
-                </linearGradient>
-              </defs>
-              <path class="dwh-chart__area" d="M0 140 L70 118 L140 126 L210 92 L280 104 L350 68 L420 82 L490 54 L560 72 L560 180 L0 180 Z" fill="url(#dwhArea)" />
-              <path class="dwh-chart__line" d="M0 140 L70 118 L140 126 L210 92 L280 104 L350 68 L420 82 L490 54 L560 72" fill="none" stroke="#9B82FF" stroke-width="3" stroke-linecap="round" />
-            </svg>
-          </article>
-
-          <article class="dwh-panel dwh-panel--list">
-            <div class="dwh-panel__head">
-              <h4>Pipeline Alerts</h4>
-              <span>Priority queue</span>
-            </div>
-            <ul class="dwh-alert-list">
-              <li><span class="dwh-alert-list__tag is-warn">Delay</span> mart_sales_daily refresh exceeded SLA by 12m</li>
-              <li><span class="dwh-alert-list__tag is-info">Quality</span> null ratio spike detected in dim_customer</li>
-              <li><span class="dwh-alert-list__tag is-ok">Resolved</span> finance ledger sync recovered automatically</li>
-            </ul>
-          </article>
-        </div>
-
-        <div class="dwh-panel dwh-panel--table">
-          <div class="dwh-panel__head">
-            <h4>Pipeline Registry</h4>
-            <span>Filtered by domain</span>
-          </div>
-          <div class="dwh-table-wrap">
-            <table class="dwh-table">
-              <thead>
-                <tr>
-                  <th>Pipeline</th>
-                  <th>Domain</th>
-                  <th>Status</th>
-                  <th>Refresh</th>
-                  <th>Owner</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr data-domain="sales">
-                  <td>mart_sales_daily</td>
-                  <td>Sales</td>
-                  <td><span class="dwh-status is-warn">Delayed</span></td>
-                  <td>06:12</td>
-                  <td>Ops-A</td>
-                </tr>
-                <tr data-domain="finance">
-                  <td>ledger_recon_hourly</td>
-                  <td>Finance</td>
-                  <td><span class="dwh-status is-ok">Healthy</span></td>
-                  <td>05:58</td>
-                  <td>Fin-Data</td>
-                </tr>
-                <tr data-domain="ops">
-                  <td>infra_metrics_stream</td>
-                  <td>Operations</td>
-                  <td><span class="dwh-status is-ok">Healthy</span></td>
-                  <td>Live</td>
-                  <td>Platform</td>
-                </tr>
-                <tr data-domain="sales">
-                  <td>campaign_attribution</td>
-                  <td>Sales</td>
-                  <td><span class="dwh-status is-ok">Healthy</span></td>
-                  <td>05:40</td>
-                  <td>Growth</td>
-                </tr>
-                <tr data-domain="finance">
-                  <td>risk_exposure_mart</td>
-                  <td>Finance</td>
-                  <td><span class="dwh-status is-risk">Review</span></td>
-                  <td>05:22</td>
-                  <td>Risk</td>
-                </tr>
-                <tr data-domain="ops">
-                  <td>capacity_forecast</td>
-                  <td>Operations</td>
-                  <td><span class="dwh-status is-ok">Healthy</span></td>
-                  <td>04:55</td>
-                  <td>Capacity</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="container">
-    <div class="cta-band reveal">
-      <div class="cta-band__glow"></div>
-      <h2>다른 프로젝트도<br><span class="accent">살펴보세요</span></h2>
-      <p>Works 페이지에서 더 많은 케이스를 확인할 수 있습니다.</p>
-      <a href="works.html" class="btn btn--accent">
-        Back to Works
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m7 17 10-10M7 7h10v10"/></svg>
-      </a>
-    </div>
-  </div>
-
-  <footer class="footer">
-    <div class="container">
-      <div class="footer__top">
-        <div class="footer__brand">
-          <div class="footer__logo">HY<span>.</span></div>
-          <div class="footer__tagline">Visual Designer based in Seoul</div>
-        </div>
-        <nav class="footer__links">
-          <a href="works.html">Works</a>
-          <a href="about.html">About</a>
-          <a href="contact.html">Contact</a>
-        </nav>
-        <div class="footer__social">
-          <a href="https://www.instagram.com/arkly__/" title="Instagram" target="_blank" rel="noopener noreferrer">Ig</a>
-          <a href="https://www.linkedin.com/in/hayeon-lee-62375125b" title="LinkedIn" target="_blank" rel="noopener noreferrer">Li</a>
-          <a href="https://dribbble.com/jisoolee" title="Dribbble" target="_blank" rel="noopener noreferrer">Dr</a>
-        </div>
-      </div>
-      <div class="footer__bottom">
-        <span class="footer__copy">© 2026 Hayeon Lee. All rights reserved.</span>
-        <a href="mailto:arkly.onoff@gmail.com" class="footer__email">arkly.onoff@gmail.com</a>
-      </div>
+  </main>
+  <footer class="hfoot">
+    <div class="wrap">
+      <span>© 2026 Hayeon Lee · Product Designer based in Seoul</span>
+      <div class="hfoot__links"><a href="mailto:arkly.onoff@gmail.com">arkly.onoff@gmail.com</a><a href="https://www.linkedin.com/in/hayeon-lee-62375125b" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="https://www.instagram.com/arkly__/" target="_blank" rel="noopener noreferrer">Instagram</a></div>
     </div>
   </footer>
-
-  <script src="script.js"></script>
+  <script src="replay.js?v=2"></script>
+  <script>
+    (function(){
+      var links=[].slice.call(document.querySelectorAll('.cs__nav a')),secs=links.map(function(a){return document.getElementById(a.dataset.id)});
+      function spy(){var y=window.scrollY+window.innerHeight*0.3,cur=links[0];secs.forEach(function(s,i){if(s&&s.offsetParent!==null&&s.offsetTop<=y)cur=links[i]});links.forEach(function(a){a.classList.toggle('on',a===cur)})}
+      window.addEventListener('scroll',spy,{passive:true});spy();
+      [].slice.call(document.querySelectorAll('.cs__mode button')).forEach(function(b){b.addEventListener('click',function(){
+        var t=b.dataset.mode==='tldr';document.body.classList.toggle('tldr',t);
+        document.querySelectorAll('.cs__mode button').forEach(function(x){x.classList.toggle('on',x===b)});
+        links.forEach(function(a){a.classList.toggle('is-hidden',t&&!a.hasAttribute('data-tldr'))});spy();
+      })});
+    })();
+  </script>
 </body>
 </html>

@@ -73,6 +73,9 @@ document.querySelectorAll('.skills-grid').forEach(el => skillObserver.observe(el
 const filterBtns = document.querySelectorAll('.filter-btn');
 const workItems = document.querySelectorAll('.work-item');
 
+// Show all on init (always, so cards are visible on mobile even if filter buttons are absent)
+workItems.forEach(item => item.classList.add('visible'));
+
 if (filterBtns.length) {
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -81,13 +84,11 @@ if (filterBtns.length) {
 
       const cat = btn.dataset.filter;
       workItems.forEach(item => {
-        const show = cat === 'all' || item.dataset.cat === cat;
+        const show = cat === 'all' || (item.dataset.cat || '').split(' ').includes(cat);
         item.classList.toggle('visible', show);
       });
     });
   });
-  // Show all on init
-  workItems.forEach(item => item.classList.add('visible'));
 }
 
 /* ============================================
@@ -128,7 +129,6 @@ if (contactForm) {
     if (field.input) {
       field.input.classList.add('is-invalid');
       field.input.setAttribute('aria-invalid', 'true');
-      field.input.focus();
     }
   };
 
@@ -151,26 +151,29 @@ if (contactForm) {
   const validateContactForm = () => {
     clearAllFieldErrors();
 
+    let firstInvalid = null;
+    let isValid = true;
+
     for (const field of fields) {
       const value = field.input?.value.trim() || '';
 
       if (!value) {
         showFieldError(field, field.message);
-        return false;
-      }
-
-      if (field.input?.id === 'email' && !field.input.checkValidity()) {
+        firstInvalid = firstInvalid || field.input;
+        isValid = false;
+      } else if (field.input?.id === 'email' && !field.input.checkValidity()) {
         showFieldError(field, '올바른 이메일 주소를 입력해 주세요.');
-        return false;
-      }
-
-      if (field.input?.id === 'message' && value.length > messageMaxLength) {
+        firstInvalid = firstInvalid || field.input;
+        isValid = false;
+      } else if (field.input?.id === 'message' && value.length > messageMaxLength) {
         showFieldError(field, '프로젝트 내용은 500자 이내로 작성해 주세요.');
-        return false;
+        firstInvalid = firstInvalid || field.input;
+        isValid = false;
       }
     }
 
-    return true;
+    if (!isValid && firstInvalid) firstInvalid.focus();
+    return isValid;
   };
 
   contactForm.addEventListener('submit', async (e) => {
@@ -185,24 +188,19 @@ if (contactForm) {
     }
 
     const formData = new FormData(contactForm);
-    const subject = formData.get('subject')?.toString().trim();
-    const name = formData.get('name')?.toString().trim();
-
-    formData.append('_subject', `[Portfolio] ${subject || name || 'New message'}`);
-    formData.append('_template', 'table');
-    formData.append('_captcha', 'false');
-    if (formData.get('email')) {
-      formData.append('_replyto', formData.get('email'));
-    }
+    const payload = Object.fromEntries(formData.entries());
 
     try {
-      const response = await fetch(`https://formsubmit.co/ajax/${contactEmail}`, {
+      const response = await fetch('/api/contact', {
         method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: formData,
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
       });
 
-      if (!response.ok) throw new Error('Submit failed');
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok || result.success !== true) {
+        throw new Error(result.message || 'Submit failed');
+      }
 
       contactForm.reset();
       updateMessageCount();
